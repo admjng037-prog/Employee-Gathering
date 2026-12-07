@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION: CIKOLE | Employee Gathering Area Jakarta Timur 1 - RAH 2 TEAM</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Anton, Oswald, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700;800&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Variabel Tema Dinamis (Default: PHANTOM RED) */
+        :root {
+            --bg-primary: #0D0D0D;
+            --bg-secondary: #1A1A1A;
+            --accent-main: #E60012;
+            --accent-secondary: #FFD100;
+            --text-primary: #FFFFFF;
+            --text-inverse: #0D0D0D;
+            --card-bg: #FFFFFF;
+            --card-text: #0D0D0D;
+            --border-color: #0D0D0D;
+            --halftone-color: rgba(230, 0, 18, 0.22);
+            --shadow-color: #E60012;
+        }
+
+        /* Tema Kedua: KAOS CIKOLE (Sesuai Desain Kaos Gathering Khaki/Tan #9E7B4F & Hitam #111111) */
+        [data-theme="cikole"] {
+            --bg-primary: #9E7B4F;
+            --bg-secondary: #83633C;
+            --accent-main: #111111;
+            --accent-secondary: #F4ECD8;
+            --text-primary: #111111;
+            --text-inverse: #F4ECD8;
+            --card-bg: #F4ECD8;
+            --card-text: #111111;
+            --border-color: #111111;
+            --halftone-color: rgba(17, 17, 17, 0.14);
+            --shadow-color: #111111;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        input, select {
+            user-select: text;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+        }
+
+        /* Pola Titik Komik Halftone */
+        .bg-halftone {
+            background-image: radial-gradient(var(--halftone-color) 2px, transparent 2px);
+            background-size: 14px 14px;
+        }
+
+        .bg-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 12px,
+                var(--halftone-color) 12px,
+                var(--halftone-color) 24px
+            );
+        }
+
+        /* Tipografi Khas Persona */
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+
+        .font-oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .font-hud {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Potongan Sudut Tajam (Jagged Polygon Clip-Paths) */
+        .clip-slash {
+            clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+        }
+
+        .clip-card-jagged {
+            clip-path: polygon(0% 1.5%, 98.5% 0%, 100% 98%, 1.5% 100%);
+        }
+
+        .clip-banner {
+            clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+        }
+
+        .clip-dialogue {
+            clip-path: polygon(1.5% 2%, 99% 0%, 98% 97%, 0% 100%);
+        }
+
+        /* Efek Bayangan Komik Tajam */
+        .persona-shadow {
+            box-shadow: 6px 6px 0px var(--shadow-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .persona-shadow:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0px var(--shadow-color);
+        }
+
+        /* Tombol Battle Command Persona */
+        .cmd-btn {
+            position: relative;
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+
+        .cmd-btn:hover {
+            transform: scale(1.04) skewX(-5deg) translateX(3px);
+        }
+
+        .cmd-btn.active {
+            background-color: var(--accent-secondary) !important;
+            color: #0D0D0D !important;
+            transform: scale(1.06) skewX(-5deg);
+            box-shadow: 6px 6px 0px #0D0D0D;
+        }
+
+        /* Animasi Radar & Transisi */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        @keyframes slamIn {
+            0% { transform: scale(1.15) rotate(-1.5deg); opacity: 0; }
+            75% { transform: scale(0.99) rotate(0.5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .animate-slam {
+            animation: slamIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animasi Mona-Bus Persona 5 (Suspensi & Jalur) */
+        @keyframes busBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+        .mona-bus-body {
+            animation: busBounce 0.45s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -48; }
+        }
+        .route-flow-active {
+            animation: dashFlow 1.2s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-main);
+        }
+    </style>
+</head>
+<body class="bg-halftone min-h-screen flex flex-col justify-between">
+
+    <!-- =====================================================================
+         1. SPLASH SCREEN: DRAMATIC PERSONA CALLING CARD ('MISSION: CIKOLE')
+         ===================================================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0D0D] bg-stripes transition-all duration-500">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-center opacity-20">
+            <svg class="w-[650px] h-[650px] animate-spin-slow text-[#E60012]" viewBox="0 0 100 100" fill="currentColor">
+                <polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-xl w-full bg-[#F4ECD8] text-[#0D0D0D] border-4 border-[#0D0D0D] p-6 sm:p-8 clip-card-jagged shadow-[14px_14px_0px_#E60012] animate-slam">
+            <div class="flex items-center justify-between border-b-4 border-[#0D0D0D] pb-3 mb-4">
+                <span class="bg-[#E60012] text-white font-hud font-bold px-3 py-1 text-xs tracking-widest uppercase transform -rotate-2">
+                    TOP SECRET // CALLING CARD
+                </span>
+                <span class="font-hud font-bold text-xs bg-[#0D0D0D] text-[#FFD100] px-2.5 py-1">
+                    RAH 2 TEAM
+                </span>
+            </div>
+
+            <div class="text-center my-4">
+                <p class="font-hud font-bold text-xs sm:text-sm tracking-widest text-[#E60012] uppercase">
+                    EMPLOYEE GATHERING • AREA JAKARTA TIMUR 1
+                </p>
+                <h1 class="font-anton text-5xl sm:text-7xl tracking-tight text-[#0D0D0D] leading-none my-2 transform -rotate-1">
+                    MISSION: <span class="text-[#E60012] underline decoration-[#0D0D0D] decoration-4">CIKOLE</span>
+                </h1>
+                <p class="font-oswald font-bold text-lg sm:text-xl tracking-widest uppercase text-[#111111]">
+                    TAKE YOUR SPIRIT • CIKOLE JAYAGIRI RESORT
+                </p>
+                <div class="inline-block bg-[#0D0D0D] text-[#F4ECD8] font-hud font-bold text-xs sm:text-sm px-5 py-1.5 mt-3 clip-banner tracking-wider">
+                    ★ SOLID, SINERGI, BERPRESTASI ★
+                </div>
+            </div>
+
+            <div class="bg-[#0D0D0D]/5 border-l-4 border-[#E60012] p-3.5 my-5 text-sm sm:text-base font-bold text-[#1A1A1A] leading-relaxed">
+                "Kepada seluruh personel <span class="text-[#E60012]">Area Jakarta Timur 1</span>: Operasi gathering menuju <span class="underline">Cikole Jayagiri Resort (Barat & Timur)</span> telah siap! Periksa rute armada bus, denah resort, dan cetak Party ID Card-mu."
+            </div>
+
+            <button id="btn-enter-mission" onclick="enterMission()" class="w-full py-4 bg-[#E60012] hover:bg-[#0D0D0D] text-white hover:text-[#FFD100] font-anton text-2xl sm:text-3xl tracking-wider uppercase border-4 border-[#0D0D0D] shadow-[6px_6px_0px_#0D0D0D] transition-all transform hover:-translate-y-1 active:translate-y-1 cursor-pointer flex items-center justify-center gap-3">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span>JOIN THE PARTY</span>
+                <i class="fa-solid fa-bolt"></i>
+            </button>
+            <p class="text-center text-xs font-hud font-bold text-gray-700 mt-3 uppercase">
+                [ Klik untuk mengaktifkan Efek Suara HUD & Masuk ke Markas ]
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. TOP HUD BAR (BRAND, STATUS, THEME SWITCHER, SFX, ALL-OUT ATTACK)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b-4 border-[#0D0D0D] backdrop-blur-md transition-colors duration-300" style="background-color: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- Brand / Emblem Mini -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-[#0D0D0D] text-[#FFD100] flex items-center justify-center border-2 border-white transform -rotate-3 shadow-[3px_3px_0px_#E60012] shrink-0">
+                    <i class="fa-solid fa-mountain-sun text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-anton text-lg sm:text-xl tracking-wide leading-none" style="color: var(--text-primary);">
+                            TO CIKOLE
+                        </span>
+                        <span class="bg-[#FFD100] text-[#0D0D0D] font-hud font-bold text-[10px] sm:text-xs px-1.5 py-0.5 border border-[#0D0D0D]">
+                            JKT-TIMUR 1
+                        </span>
+                    </div>
+                    <p class="font-hud text-[10px] sm:text-[11px] font-bold opacity-90" style="color: var(--text-primary);">
+                        RAH 2 TEAM • SOLID, SINERGI, BERPRESTASI
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kontrol HUD Kanan -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 ml-auto">
+                
+                <!-- Status Badge -->
+                <div class="hidden xl:flex items-center gap-2 bg-[#0D0D0D] text-white px-3 py-1.5 border-2 border-white/20 clip-slash font-hud text-xs font-bold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#00FF66] animate-ping"></span>
+                    <span>STATUS: <span class="text-[#FFD100]">SIAP BERANGKAT</span></span>
+                </div>
+
+                <!-- Theme Switcher: PHANTOM RED vs KAOS CIKOLE -->
+                <button id="btn-theme-toggle" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-1.5 bg-[#0D0D0D] text-white border-2 border-[#FFD100] font-hud font-bold text-[11px] sm:text-xs flex items-center gap-1.5 hover:bg-[#FFD100] hover:text-[#0D0D0D] transition-all cursor-pointer shadow-[3px_3px_0px_#0D0D0D]">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span id="theme-label">TEMA: PHANTOM RED</span>
+                </button>
+
+                <!-- SFX ON/OFF Toggle -->
+                <button id="btn-sfx-toggle" onclick="toggleSFX()" class="px-2.5 sm:px-3 py-1.5 bg-[#E60012] text-white border-2 border-[#0D0D0D] font-hud font-bold text-[11px] sm:text-xs flex items-center gap-1.5 hover:brightness-110 transition-all cursor-pointer shadow-[3px_3px_0px_#0D0D0D]">
+                    <i id="sfx-icon" class="fa-solid fa-volume-high"></i>
+                    <span id="sfx-label" class="hidden sm:inline">SFX: ON</span>
+                </button>
+
+                <!-- Quick All-Out Attack Trigger -->
+                <button onclick="triggerAllOutAttack('ALL-OUT ATTACK!', 'SEMANGAT RAH 2 TEAM MENYALA!')" class="px-2.5 sm:px-3 py-1.5 bg-[#FFD100] text-[#0D0D0D] border-2 border-[#0D0D0D] font-anton text-xs sm:text-sm tracking-wider flex items-center gap-1 hover:bg-white transition-all cursor-pointer shadow-[3px_3px_0px_#0D0D0D]">
+                    <i class="fa-solid fa-burst"></i>
+                    <span class="hidden md:inline">ALL-OUT ATTACK!</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. MAIN CONTAINER & TILTED PERSONA BATTLE COMMAND NAVIGATION
+         ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+        
+        <!-- Navigation Menu Bergaya Battle Command Persona -->
+        <nav aria-label="Battle Command Menu" class="mb-7">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="bg-[#0D0D0D] text-[#FFD100] font-hud font-bold text-[11px] px-2.5 py-0.5 uppercase tracking-widest">
+                    COMMAND MENU // PILIH SEKTOR OPERASI
+                </span>
+                <div class="h-1 flex-grow bg-[#0D0D0D]"></div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <!-- Tab 1: BRIEFING -->
+                <button onclick="switchTab('briefing')" id="nav-briefing" class="cmd-btn active bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">01 // CALLING CARD</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">BRIEFING</span>
+                    </div>
+                    <i class="fa-solid fa-gun text-lg sm:text-2xl opacity-80"></i>
+                </button>
+
+                <!-- Tab 2: RUNDOWN -->
+                <button onclick="switchTab('rundown')" id="nav-rundown" class="cmd-btn bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">02 // CONVOY & JADWAL</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">RUNDOWN</span>
+                    </div>
+                    <i class="fa-solid fa-bus text-lg sm:text-2xl opacity-80"></i>
+                </button>
+
+                <!-- Tab 3: BASECAMP MAP -->
+                <button onclick="switchTab('map')" id="nav-map" class="cmd-btn bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">03 // 2 RESORT MAPS</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">BASECAMP MAP</span>
+                    </div>
+                    <i class="fa-solid fa-map-location-dot text-lg sm:text-2xl opacity-80"></i>
+                </button>
+
+                <!-- Tab 4: PARTY ID (RSVP) -->
+                <button onclick="switchTab('rsvp')" id="nav-rsvp" class="cmd-btn bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">04 // CONFIDANT CARD</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">PARTY ID</span>
+                    </div>
+                    <i class="fa-solid fa-id-card-clip text-lg sm:text-2xl opacity-80"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- =================================================================
+             VIEW 1: BRIEFING (3D PARALLAX CALLING CARD + EMBLEM KAOS CIKOLE)
+             ================================================================= -->
+        <section id="view-briefing" class="view-section block">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                
+                <!-- Kolom Kiri: 3D Parallax Calling Card sesuai Desain Kaos -->
+                <div class="lg:col-span-6">
+                    <div id="parallax-card" class="relative bg-[#9E7B4F] text-[#111111] border-4 border-[#0D0D0D] p-5 sm:p-7 clip-card-jagged shadow-[12px_12px_0px_#0D0D0D] transition-transform duration-150 ease-out">
+                        <div class="absolute -top-1 -right-1 bg-[#E60012] text-white font-hud font-bold text-xs px-3 py-1 border-2 border-[#0D0D0D] transform rotate-3">
+                            OFFICIAL APPAREL ART
+                        </div>
+
+                        <div class="text-center">
+                            <h2 class="font-anton text-3xl sm:text-5xl tracking-tight leading-none text-[#111111]">
+                                EMPLOYEE GATHERING
+                            </h2>
+                            <h3 class="font-anton text-2xl sm:text-4xl tracking-tight leading-tight text-[#111111] mt-0.5">
+                                AREA JAKARTA TIMUR 1
+                            </h3>
+                        </div>
+
+                        <!-- Custom SVG Outdoor Emblem -->
+                        <div class="my-3 flex justify-center">
+                            <svg class="w-full max-w-[350px] h-auto drop-shadow-sm" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 55 150 A 150 145 0 0 1 345 150" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M 80 72 Q 105 52 135 42" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 275 45 Q 305 56 325 75" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 178 96 A 22 22 0 0 1 222 96 Z" fill="#111111"/>
+                                <line x1="200" y1="66" x2="200" y2="54" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="176" y1="73" x2="167" y2="63" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="224" y1="73" x2="233" y2="63" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="164" y1="90" x2="152" y2="86" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="236" y1="90" x2="248" y2="86" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 98 102 H 134 A 8 8 0 0 0 130 87 A 11 11 0 0 0 110 85 A 8 8 0 0 0 98 102 Z" stroke="#111111" stroke-width="3.5" fill="none"/>
+                                <line x1="274" y1="82" x2="288" y2="96" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="288" y1="82" x2="274" y2="96" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="322" cy="95" r="4" stroke="#111111" stroke-width="3"/>
+                                <circle cx="62" cy="95" r="3.5" stroke="#111111" stroke-width="3"/>
+                                <polyline points="115,175 170,108 212,155" stroke="#111111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                                <polyline points="195,135 225,112 252,140" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                <polyline points="232,148 262,118 305,175" stroke="#111111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                                <polyline points="154,128 170,136 184,125" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                                <polyline points="248,132 262,140 275,130" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M 225 148 C 250 156, 175 172, 185 186 C 195 198, 225 204, 195 225" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                                <path d="M 212 152 C 228 160, 165 175, 172 190 C 178 202, 200 208, 175 228" stroke="#111111" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                <g fill="#111111">
+                                    <polygon points="82,112 52,165 68,165 44,205 64,205 38,242 126,242 100,205 120,205 96,165 112,165"/>
+                                    <polygon points="122,135 98,178 110,178 90,215 106,215 86,242 158,242 138,215 154,215 134,178 146,178"/>
+                                    <polygon points="318,112 288,165 304,165 280,205 300,205 274,242 362,242 336,205 356,205 332,165 348,165"/>
+                                    <polygon points="276,142 256,180 266,180 248,215 262,215 245,242 308,242 290,215 304,215 286,180 296,180"/>
+                                </g>
+                                <polygon points="158,195 112,242 204,242" fill="#111111"/>
+                                <polygon points="158,205 144,242 166,242" fill="#9E7B4F"/>
+                                <line x1="158" y1="195" x2="188" y2="195" stroke="#111111" stroke-width="3.5"/>
+                                <path d="M 225 228 C 216 218, 224 205, 228 198 C 232 206, 240 216, 232 228 Z" fill="#111111"/>
+                                <rect x="213" y="232" width="30" height="5" rx="2" transform="rotate(18 228 234)" fill="#111111"/>
+                                <rect x="213" y="232" width="30" height="5" rx="2" transform="rotate(-18 228 234)" fill="#111111"/>
+                                <path d="M 224 190 Q 218 182 225 174 Q 231 166 224 158" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <path d="M 233 192 Q 228 184 234 176 Q 239 168 233 160" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <line x1="30" y1="244" x2="370" y2="244" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M 48 258 C 35 256, 30 245, 34 238 C 44 240, 50 248, 48 258 Z" fill="#111111"/>
+                                <path d="M 352 258 C 365 256, 370 245, 366 238 C 356 240, 350 248, 352 258 Z" fill="#111111"/>
+                            </svg>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-leaf text-xl transform -rotate-45"></i>
+                                <span class="font-anton text-4xl sm:text-5xl tracking-wider text-[#111111]">
+                                    TO CIKOLE
+                                </span>
+                                <i class="fa-solid fa-leaf text-xl transform rotate-45"></i>
+                            </div>
+
+                            <div class="mt-2 bg-[#111111] text-[#F4ECD8] py-2 px-6 clip-banner mx-auto max-w-sm">
+                                <div class="font-hud font-bold text-sm sm:text-base tracking-widest flex items-center justify-center gap-2">
+                                    <span>—</span>
+                                    <span>RAH 2 TEAM</span>
+                                    <span>—</span>
+                                </div>
+                                <div class="font-hud text-[11px] sm:text-xs tracking-wider text-[#FFD100] font-bold">
+                                    SOLID, SINERGI, BERPRESTASI
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Mission Intel & Aksi Cepat -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-6 clip-slash persona-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-[#E60012] text-white font-hud font-bold text-xs px-3 py-1 uppercase">
+                                TARGET LOCATION
+                            </span>
+                            <span class="font-hud text-xs text-[#FFD100] font-bold">
+                                CIKOLE JAYAGIRI RESORT (BARAT & TIMUR)
+                            </span>
+                        </div>
+                        <h2 class="font-anton text-3xl sm:text-5xl tracking-wide text-white leading-tight">
+                            OPERASI PENAKLUKAN <span class="text-[#FFD100]">HUTAN PINUS CIKOLE</span>
+                        </h2>
+                        <p class="mt-3 text-sm sm:text-base text-gray-200 leading-relaxed font-medium">
+                            Seluruh personel <strong class="text-white">Area Jakarta Timur 1</strong> dikerahkan menuju <strong class="text-[#FFD100]">Cikole Jayagiri Resort</strong> (Sektor Barat & Sektor Timur). Cek rute 3 armada bus, denah cottage, serta cetak Party ID Card-mu sekarang!
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 mt-5">
+                            <div class="bg-[#1A1A1A] border-l-4 border-[#FFD100] p-3">
+                                <span class="block font-hud text-[11px] text-gray-400 uppercase">TITIK KUMPUL</span>
+                                <span class="font-bold text-sm sm:text-base text-white">Kantor Cabang Jatinegara</span>
+                            </div>
+                            <div class="bg-[#1A1A1A] border-l-4 border-[#E60012] p-3">
+                                <span class="block font-hud text-[11px] text-gray-400 uppercase">DRESS CODE</span>
+                                <span class="font-bold text-sm sm:text-base text-[#FFD100]">Kaos Gathering RAH 2</span>
+                            </div>
+                            <div class="bg-[#1A1A1A] border-l-4 border-[#E60012] p-3">
+                                <span class="block font-hud text-[11px] text-gray-400 uppercase">ARMADA KONVOI</span>
+                                <span class="font-bold text-sm sm:text-base text-white">BUS 1 (PP) • BUS 2 & 3 (2D1N)</span>
+                            </div>
+                            <div class="bg-[#1A1A1A] border-l-4 border-[#FFD100] p-3">
+                                <span class="block font-hud text-[11px] text-gray-400 uppercase">PERSONEL DATABASE</span>
+                                <span class="font-bold text-sm sm:text-base text-[#00FF66]" id="rsvp-counter">Memuat Data...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="switchTab('rundown')" class="py-4 px-5 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-anton text-xl sm:text-2xl tracking-wide border-4 border-[#0D0D0D] shadow-[6px_6px_0px_#0D0D0D] transition-transform hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bus"></i>
+                            <span>RUTE & JADWAL 3 BUS</span>
+                        </button>
+
+                        <button onclick="switchTab('rsvp')" class="py-4 px-5 bg-[#E60012] hover:bg-[#0D0D0D] text-white hover:text-[#FFD100] font-anton text-xl sm:text-2xl tracking-wide border-4 border-[#0D0D0D] shadow-[6px_6px_0px_#0D0D0D] transition-transform hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-id-badge"></i>
+                            <span>CETAK PARTY ID CARD</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 2: RUNDOWN (PERSONA 5 MONA-BUS CONVOY RADAR + JADWAL 2 HARI)
+             ================================================================= -->
+        <section id="view-rundown" class="view-section hidden space-y-6">
+            <!-- Header & Kontrol Armada Bus -->
+            <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-4 sm:p-5 clip-slash persona-shadow">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b-2 border-[#E60012]">
+                    <div>
+                        <span class="bg-[#E60012] text-white font-hud font-bold text-[11px] px-2.5 py-0.5 uppercase tracking-wider">
+                            MEMENTOS CONVOY RADAR // DAY 1 & DAY 2
+                        </span>
+                        <h2 class="font-anton text-2xl sm:text-4xl tracking-wide mt-1">
+                            RUTE ARMADA <span class="text-[#FFD100]">BUS 1 • BUS 2 • BUS 3</span>
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-autoplay-bus" onclick="toggleBusAutoplay()" class="px-3 py-2 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-hud font-bold text-xs border-2 border-white flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#E60012]">
+                            <i id="autoplay-icon" class="fa-solid fa-play"></i>
+                            <span id="autoplay-label">SIMULASI RUTE: OFF</span>
+                        </button>
+
+                        <button type="button" onclick="stepScheduleSlot(-1)" class="px-2.5 py-2 bg-[#1A1A1A] hover:bg-[#E60012] text-white font-hud font-bold text-xs border-2 border-white/40 cursor-pointer" title="Sesi Sebelumnya">
+                            <i class="fa-solid fa-backward-step"></i> PREV
+                        </button>
+                        <button type="button" onclick="stepScheduleSlot(1)" class="px-2.5 py-2 bg-[#1A1A1A] hover:bg-[#E60012] text-white font-hud font-bold text-xs border-2 border-white/40 cursor-pointer" title="Sesi Berikutnya">
+                            NEXT <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Fokus Bus (Persona 5 Mona-Bus Units) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+                    <button type="button" onclick="setBusFocus('ALL')" id="bus-focus-ALL" class="bus-focus-btn bg-[#FFD100] text-[#0D0D0D] border-2 border-white p-2.5 font-hud font-bold text-xs text-left flex items-center justify-between cursor-pointer shadow-[4px_4px_0px_#E60012]">
+                        <div>
+                            <span class="block text-[10px] opacity-80">SEMUA ARMADA</span>
+                            <span>KONVOI 3 BUS</span>
+                        </div>
+                        <i class="fa-solid fa-layer-group text-base"></i>
+                    </button>
+
+                    <button type="button" onclick="setBusFocus('BUS1')" id="bus-focus-BUS1" class="bus-focus-btn bg-[#1A1A1A] text-white border-2 border-[#E60012] p-2.5 font-hud font-bold text-xs text-left flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block text-[10px] text-[#FF6B78]">DAY 1 PP (PULANG 21:30)</span>
+                            <span>BUS 01 // PHANTOM</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#E60012] border border-white"></span>
+                    </button>
+
+                    <button type="button" onclick="setBusFocus('BUS2')" id="bus-focus-BUS2" class="bus-focus-btn bg-[#1A1A1A] text-white border-2 border-[#FFD100] p-2.5 font-hud font-bold text-xs text-left flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block text-[10px] text-[#FFD100]">MENGINAP (DAY 1 - DAY 2)</span>
+                            <span>BUS 02 // MONA-GOLD</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#FFD100] border border-white"></span>
+                    </button>
+
+                    <button type="button" onclick="setBusFocus('BUS3')" id="bus-focus-BUS3" class="bus-focus-btn bg-[#1A1A1A] text-white border-2 border-[#00E5FF] p-2.5 font-hud font-bold text-xs text-left flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block text-[10px] text-[#00E5FF]">MENGINAP (DAY 1 - DAY 2)</span>
+                            <span>BUS 03 // VELVET-CYAN</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#00E5FF] border border-white"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Radar Peta Jalur Bus Persona 5 + Intel Sesi Aktif -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Peta Jalur Interaktif Mona-Bus (7 Kolom) -->
+                <div class="lg:col-span-7 bg-[#0D0D0D] border-4 border-[#0D0D0D] p-3 sm:p-4 clip-card-jagged persona-shadow">
+                    <div class="flex items-center justify-between bg-[#1A1A1A] px-3 py-2 border-l-4 border-[#E60012] mb-3 font-hud text-xs">
+                        <span class="text-[#FFD100] font-bold"><i class="fa-solid fa-route mr-1"></i> LIVE CONVOY TRACKER</span>
+                        <span id="radar-active-clock" class="bg-[#E60012] text-white px-2 py-0.5 font-bold">DAY 1 • 07:00 - 10:00</span>
+                    </div>
+
+                    <div class="relative w-full bg-[#0B0B0F] border-3 border-[#E60012] overflow-hidden">
+                        <svg id="convoy-route-svg" class="w-full h-auto block" viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Grid Mementos Persona 5 -->
+                            <defs>
+                                <pattern id="p5-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E60012" stroke-width="0.7" opacity="0.22"/>
+                                </pattern>
+                            </defs>
+                            <rect width="820" height="430" fill="#0B0B0F"/>
+                            <rect width="820" height="430" fill="url(#p5-grid)"/>
+
+                            <!-- Dekorasi Sudut Persona -->
+                            <polygon points="0,0 135,0 0,70" fill="#E60012" opacity="0.25"/>
+                            <polygon points="820,430 670,430 820,350" fill="#FFD100" opacity="0.18"/>
+
+                            <!-- JALUR RUTE BUS 1 (MERAH - Jakarta -> Oleh-oleh -> Cikole -> Pulang Jakarta Day 1 21:30) -->
+                            <path id="path-bus1" d="M 95 215 C 190 120, 260 110, 345 120 C 445 130, 520 135, 625 140 C 510 230, 310 255, 95 215" fill="none" stroke="#E60012" stroke-width="5" stroke-dasharray="12 8" class="route-flow-active" opacity="0.9"/>
+
+                            <!-- JALUR RUTE BUS 2 & 3 (KUNING & CYAN - Jakarta -> Cikole -> Bandung -> PVJ -> Jakarta Day 2 14:30) -->
+                            <path id="path-bus2" d="M 95 225 C 230 165, 430 145, 625 145 C 675 215, 665 285, 575 315 C 495 340, 420 345, 345 320 C 245 290, 165 255, 95 225" fill="none" stroke="#FFD100" stroke-width="4.5" stroke-dasharray="10 7" class="route-flow-active" opacity="0.9"/>
+                            <path id="path-bus3" d="M 95 233 C 235 175, 435 155, 625 153 C 685 223, 675 295, 582 325 C 500 350, 422 355, 342 330 C 242 298, 162 263, 95 233" fill="none" stroke="#00E5FF" stroke-width="3.5" stroke-dasharray="8 8" class="route-flow-active" opacity="0.85"/>
+
+                            <!-- CHECKPOINT / WAYPOINTS -->
+                            <!-- 1. JAKARTA HQ -->
+                            <g transform="translate(95, 222)">
+                                <circle cx="0" cy="0" r="14" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="3"/>
+                                <circle cx="0" cy="0" r="6" fill="#E60012"/>
+                                <rect x="-58" y="20" width="116" height="22" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <text x="0" y="35" fill="#FFFFFF" font-family="Anton" font-size="12" text-anchor="middle">JAKARTA TIMUR 1</text>
+                            </g>
+
+                            <!-- 2. BELANJA OLEH-OLEH (KHUSUS BUS 1 DAY 1 10:00-11:30) -->
+                            <g transform="translate(345, 118)">
+                                <polygon points="0,-14 14,0 0,14 -14,0" fill="#E60012" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <rect x="-66" y="-38" width="132" height="20" fill="#E60012" stroke="#0D0D0D" stroke-width="1.5"/>
+                                <text x="0" y="-24" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="800" font-size="10" text-anchor="middle">OLEH-OLEH (BUS 1)</text>
+                            </g>
+
+                            <!-- 3. JAYAGIRI RESORT CIKOLE -->
+                            <g transform="translate(625, 145)">
+                                <circle cx="0" cy="0" r="18" fill="#FFD100" stroke="#0D0D0D" stroke-width="3.5"/>
+                                <text x="0" y="5" fill="#0D0D0D" font-family="Anton" font-size="13" text-anchor="middle">★</text>
+                                <rect x="-78" y="-44" width="156" height="24" fill="#FFD100" stroke="#0D0D0D" stroke-width="2"/>
+                                <text x="0" y="-28" fill="#0D0D0D" font-family="Anton" font-size="13" text-anchor="middle">JAYAGIRI RESORT CIKOLE</text>
+                            </g>
+
+                            <!-- 4. BANDUNG (DAY 2 BUS 2 & 3) -->
+                            <g transform="translate(575, 318)">
+                                <circle cx="0" cy="0" r="12" fill="#1A1A1A" stroke="#FFD100" stroke-width="3"/>
+                                <rect x="-56" y="18" width="112" height="20" fill="#0D0D0D" stroke="#FFD100" stroke-width="1.5"/>
+                                <text x="0" y="32" fill="#FFD100" font-family="JetBrains Mono" font-weight="800" font-size="10" text-anchor="middle">KOTA BANDUNG</text>
+                            </g>
+
+                            <!-- 5. PARIS VAN JAVA (DAY 2 BUS 2 & 3) -->
+                            <g transform="translate(345, 322)">
+                                <circle cx="0" cy="0" r="12" fill="#1A1A1A" stroke="#00E5FF" stroke-width="3"/>
+                                <rect x="-64" y="18" width="128" height="20" fill="#0D0D0D" stroke="#00E5FF" stroke-width="1.5"/>
+                                <text x="0" y="32" fill="#00E5FF" font-family="JetBrains Mono" font-weight="800" font-size="10" text-anchor="middle">PARIS VAN JAVA (PVJ)</text>
+                            </g>
+
+                            <!-- SPRITE PERSONA 5 MONA-BUS 01 (MERAH) -->
+                            <g id="sprite-bus1" transform="translate(210, 145)" style="transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <g class="mona-bus-body">
+                                    <!-- Telinga Kucing Morgana -->
+                                    <polygon points="-24,-18 -18,-32 -8,-18" fill="#111111" stroke="#E60012" stroke-width="2"/>
+                                    <polygon points="8,-18 18,-32 24,-18" fill="#111111" stroke="#E60012" stroke-width="2"/>
+                                    <!-- Bodi Bus -->
+                                    <rect x="-30" y="-18" width="60" height="28" rx="9" fill="#111111" stroke="#E60012" stroke-width="3"/>
+                                    <!-- Kaca Depan & Mata Mona -->
+                                    <rect x="-22" y="-12" width="44" height="12" rx="4" fill="#E60012"/>
+                                    <ellipse cx="-10" cy="-6" rx="5" ry="3.5" fill="#FFD100"/>
+                                    <ellipse cx="10" cy="-6" rx="5" ry="3.5" fill="#FFD100"/>
+                                    <!-- Roda -->
+                                    <circle cx="-17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <circle cx="17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <!-- Badge Nomor -->
+                                    <rect x="-22" y="-48" width="44" height="15" fill="#E60012" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <text x="0" y="-37" fill="#FFFFFF" font-family="Anton" font-size="10" text-anchor="middle">BUS 01</text>
+                                </g>
+                            </g>
+
+                            <!-- SPRITE PERSONA 5 MONA-BUS 02 (KUNING) -->
+                            <g id="sprite-bus2" transform="translate(260, 175)" style="transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <g class="mona-bus-body">
+                                    <polygon points="-24,-18 -18,-32 -8,-18" fill="#111111" stroke="#FFD100" stroke-width="2"/>
+                                    <polygon points="8,-18 18,-32 24,-18" fill="#111111" stroke="#FFD100" stroke-width="2"/>
+                                    <rect x="-30" y="-18" width="60" height="28" rx="9" fill="#111111" stroke="#FFD100" stroke-width="3"/>
+                                    <rect x="-22" y="-12" width="44" height="12" rx="4" fill="#FFD100"/>
+                                    <ellipse cx="-10" cy="-6" rx="5" ry="3.5" fill="#0D0D0D"/>
+                                    <ellipse cx="10" cy="-6" rx="5" ry="3.5" fill="#0D0D0D"/>
+                                    <circle cx="-17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <circle cx="17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <rect x="-22" y="-48" width="44" height="15" fill="#FFD100" stroke="#0D0D0D" stroke-width="1.5"/>
+                                    <text x="0" y="-37" fill="#0D0D0D" font-family="Anton" font-size="10" text-anchor="middle">BUS 02</text>
+                                </g>
+                            </g>
+
+                            <!-- SPRITE PERSONA 5 MONA-BUS 03 (CYAN) -->
+                            <g id="sprite-bus3" transform="translate(310, 195)" style="transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <g class="mona-bus-body">
+                                    <polygon points="-24,-18 -18,-32 -8,-18" fill="#111111" stroke="#00E5FF" stroke-width="2"/>
+                                    <polygon points="8,-18 18,-32 24,-18" fill="#111111" stroke="#00E5FF" stroke-width="2"/>
+                                    <rect x="-30" y="-18" width="60" height="28" rx="9" fill="#111111" stroke="#00E5FF" stroke-width="3"/>
+                                    <rect x="-22" y="-12" width="44" height="12" rx="4" fill="#00E5FF"/>
+                                    <ellipse cx="-10" cy="-6" rx="5" ry="3.5" fill="#0D0D0D"/>
+                                    <ellipse cx="10" cy="-6" rx="5" ry="3.5" fill="#0D0D0D"/>
+                                    <circle cx="-17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <circle cx="17" cy="12" r="6" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                    <rect x="-22" y="-48" width="44" height="15" fill="#00E5FF" stroke="#0D0D0D" stroke-width="1.5"/>
+                                    <text x="0" y="-37" fill="#0D0D0D" font-family="Anton" font-size="10" text-anchor="middle">BUS 03</text>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel Telemetri MorganaV (5 Kolom) -->
+                <div class="lg:col-span-5 bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-5 clip-dialogue persona-shadow space-y-4">
+                    <div class="flex items-center justify-between border-b-2 border-[#E60012] pb-2.5">
+                        <span class="bg-[#FFD100] text-[#0D0D0D] font-hud font-extrabold text-xs px-2.5 py-0.5 uppercase">
+                            MORGANAV // CONVOY INTEL
+                        </span>
+                        <span id="telemetry-day-badge" class="font-hud font-bold text-xs text-[#E60012]">DAY 1</span>
+                    </div>
+
+                    <div>
+                        <span class="font-hud text-[11px] text-gray-400">SLOT WAKTU TERPILIH:</span>
+                        <h3 id="telemetry-time" class="font-anton text-3xl text-[#FFD100] tracking-wide leading-tight">
+                            07:00 - 10:00
+                        </h3>
+                    </div>
+
+                    <div class="space-y-2.5 font-hud text-xs">
+                        <div class="bg-[#1A1A1A] p-3 border-l-4 border-[#E60012]">
+                            <span class="block text-[10px] text-[#FF6B78] font-bold">BUS 01 (PP - PULANG HARI 1)</span>
+                            <span id="telemetry-bus1" class="text-white font-bold text-sm">Perjalanan Menuju Cikole</span>
+                        </div>
+                        <div class="bg-[#1A1A1A] p-3 border-l-4 border-[#FFD100]">
+                            <span class="block text-[10px] text-[#FFD100] font-bold">BUS 02 (MENGINAP 2D1N)</span>
+                            <span id="telemetry-bus2" class="text-white font-bold text-sm">Perjalanan Menuju Cikole</span>
+                        </div>
+                        <div class="bg-[#1A1A1A] p-3 border-l-4 border-[#00E5FF]">
+                            <span class="block text-[10px] text-[#00E5FF] font-bold">BUS 03 (MENGINAP 2D1N)</span>
+                            <span id="telemetry-bus3" class="text-white font-bold text-sm">Perjalanan Menuju Cikole</span>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] font-hud text-gray-400">
+                        <i class="fa-solid fa-hand-pointer text-[#FFD100] mr-1"></i> Klik baris jadwal di bawah untuk menggerakkan posisi bus di radar!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabel Matriks Rundown Day 1 & Day 2 (Sesuai Jadwal Resmi) -->
+            <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-4 sm:p-5 persona-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="font-anton text-xl sm:text-2xl tracking-wide text-[#FFD100]">
+                        MATRIKS RUNDOWN RESMI (KLIK BARIS UNTUK LOKASI BUS)
+                    </span>
+                    <div class="flex gap-1.5 font-hud text-xs font-bold">
+                        <button type="button" onclick="filterRundownDay('ALL')" id="day-filter-ALL" class="day-filter-btn px-2.5 py-1 bg-[#FFD100] text-[#0D0D0D] border border-white cursor-pointer">SEMUA HARI</button>
+                        <button type="button" onclick="filterRundownDay('DAY 1')" id="day-filter-DAY1" class="day-filter-btn px-2.5 py-1 bg-[#1A1A1A] text-white border border-white/30 cursor-pointer">DAY 1</button>
+                        <button type="button" onclick="filterRundownDay('DAY 2')" id="day-filter-DAY2" class="day-filter-btn px-2.5 py-1 bg-[#1A1A1A] text-white border border-white/30 cursor-pointer">DAY 2</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse font-hud text-xs sm:text-sm text-center">
+                        <thead>
+                            <tr class="bg-[#E60012] text-white font-anton text-base sm:text-lg tracking-wider">
+                                <th class="border-2 border-[#0D0D0D] p-2.5 w-32">JAM</th>
+                                <th class="border-2 border-[#0D0D0D] p-2.5">BUS 1</th>
+                                <th class="border-2 border-[#0D0D0D] p-2.5">BUS 2</th>
+                                <th class="border-2 border-[#0D0D0D] p-2.5">BUS 3</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rundown-matrix-body">
+                            <!-- Di-render oleh JS sesuai gambar jadwal resmi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 3: BASECAMP MAP (2 PETA RESMI CIKOLE JAYAGIRI RESORT)
+             ================================================================= -->
+        <section id="view-map" class="view-section hidden">
+            
+            <!-- A. TOOLBAR SWITCHER SEKTOR & KONTROL TAMPILAN PETA -->
+            <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-4 sm:p-5 mb-5 clip-slash persona-shadow">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b-2 border-[#E60012]">
+                    <div>
+                        <span class="bg-[#E60012] text-white font-hud font-bold text-[11px] px-2.5 py-0.5 uppercase tracking-wider">
+                            TACTICAL RADAR // CIKOLE JAYAGIRI RESORT
+                        </span>
+                        <h2 class="font-anton text-2xl sm:text-4xl tracking-wide mt-1">
+                            DENAH KAWASAN <span class="text-[#FFD100]">RESORT BARAT & TIMUR</span>
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openMapZoomModal()" class="px-3 py-2 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-hud font-bold text-xs border-2 border-white flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#E60012]">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>ZOOM / FULLSCREEN</span>
+                        </button>
+
+                        <label class="px-3 py-2 bg-[#1A1A1A] hover:bg-[#E60012] text-white font-hud font-bold text-xs border-2 border-[#FFD100] flex items-center gap-1.5 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-image"></i>
+                            <span>MUAT FOTO DENAH ASLI</span>
+                            <input type="file" id="upload-custom-map" accept="image/*" onchange="handleCustomMapUpload(event)" class="hidden">
+                        </label>
+
+                        <button type="button" id="btn-toggle-photo-mode" onclick="togglePhotoMapMode()" class="hidden px-3 py-2 bg-[#00FF66] text-[#0D0D0D] font-hud font-bold text-xs border-2 border-white flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span id="photo-mode-label">MODE: FOTO ASLI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Tombol Switcher Sektor Peta -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4">
+                    <button type="button" onclick="setMapViewMode('west')" id="btn-map-west" class="map-mode-btn bg-[#FFD100] text-[#0D0D0D] border-2 border-white p-2.5 sm:p-3 font-hud font-bold text-xs sm:text-sm text-left flex items-center justify-between cursor-pointer shadow-[4px_4px_0px_#E60012]">
+                        <div>
+                            <span class="block text-[10px] opacity-80">SEKTOR 01 (20 TITIK)</span>
+                            <span>MAP 01: CIKOLE JAYAGIRI RESORT (BARAT)</span>
+                        </div>
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </button>
+
+                    <button type="button" onclick="setMapViewMode('east')" id="btn-map-east" class="map-mode-btn bg-[#1A1A1A] text-white border-2 border-white/30 hover:border-[#FFD100] p-2.5 sm:p-3 font-hud font-bold text-xs sm:text-sm text-left flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block text-[10px] opacity-80">SEKTOR 02 (21 TITIK)</span>
+                            <span>MAP 02: CIKOLE JAYAGIRI RESORT TIMUR</span>
+                        </div>
+                        <i class="fa-solid fa-tree text-lg"></i>
+                    </button>
+
+                    <button type="button" onclick="setMapViewMode('split')" id="btn-map-split" class="map-mode-btn bg-[#1A1A1A] text-white border-2 border-white/30 hover:border-[#FFD100] p-2.5 sm:p-3 font-hud font-bold text-xs sm:text-sm text-left flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block text-[10px] opacity-80">DUAL RADAR MODE</span>
+                            <span>SPLIT VIEW (2 PETA SEKALIGUS)</span>
+                        </div>
+                        <i class="fa-solid fa-table-columns text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- B. GRID UTAMA PETA & NAVIGATOR INTEL -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div id="maps-column" class="lg:col-span-7 space-y-5">
+                    <div id="maps-wrapper" class="grid grid-cols-1 gap-5">
+                        <!-- PETA 01: MAP INFO - CIKOLE JAYAGIRI RESORT (BARAT) -->
+                        <div id="container-map-west" class="bg-[#0D0D0D] border-4 border-[#0D0D0D] p-3 sm:p-4 clip-card-jagged persona-shadow">
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFD100] text-[#0D0D0D] px-3 py-2 border-2 border-[#0D0D0D] mb-3">
+                                <div>
+                                    <span class="font-hud font-extrabold text-[10px] uppercase block">MAP 01 // SEKTOR BARAT & UTAMA</span>
+                                    <h3 class="font-anton text-xl sm:text-2xl leading-none tracking-wide">MAP INFO: CIKOLE JAYAGIRI RESORT</h3>
+                                </div>
+                                <span class="bg-[#0D0D0D] text-[#FFD100] font-hud font-bold text-[10px] px-2 py-1">
+                                    KLIK NOMOR 1 - 20
+                                </span>
+                            </div>
+
+                            <div class="relative w-full bg-[#111111] border-4 border-[#FFD100] overflow-hidden">
+                                <div id="custom-img-west-wrap" class="hidden relative">
+                                    <img id="custom-img-west" src="" alt="Denah Cikole Jayagiri Resort Barat" class="w-full h-auto block">
+                                </div>
+
+                                <svg id="svg-map-west" class="w-full h-auto block" viewBox="0 0 800 660" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="800" height="660" fill="#183615"/>
+                                    <g fill="#265420" opacity="0.85">
+                                        <circle cx="40" cy="45" r="35"/><circle cx="100" cy="35" r="38"/><circle cx="165" cy="40" r="34"/>
+                                        <circle cx="430" cy="35" r="36"/><circle cx="500" cy="40" r="38"/><circle cx="570" cy="45" r="35"/>
+                                        <circle cx="745" cy="60" r="42"/><circle cx="755" cy="140" r="40"/><circle cx="760" cy="230" r="42"/>
+                                        <circle cx="755" cy="340" r="45"/><circle cx="745" cy="440" r="42"/><circle cx="730" cy="540" r="45"/>
+                                        <circle cx="660" cy="615" r="44"/><circle cx="570" cy="620" r="45"/><circle cx="490" cy="625" r="40"/>
+                                        <circle cx="40" cy="130" r="38"/><circle cx="38" cy="220" r="40"/><circle cx="36" cy="310" r="42"/>
+                                        <circle cx="38" cy="410" r="40"/><circle cx="42" cy="510" r="42"/><circle cx="55" cy="600" r="45"/>
+                                        <circle cx="140" cy="620" r="40"/><circle cx="240" cy="625" r="38"/><circle cx="350" cy="625" r="40"/>
+                                    </g>
+                                    <path d="M 75 215 L 495 270 L 495 595 L 95 595 L 75 430 Z" fill="#529E32" stroke="#2D5E1E" stroke-width="4"/>
+                                    <path d="M 415 110 L 570 110 L 580 225 L 420 205 Z" fill="#529E32" stroke="#2D5E1E" stroke-width="3"/>
+                                    <path d="M 605 15 C 625 130, 680 220, 695 330 C 710 440, 670 550, 635 645" stroke="#36393F" stroke-width="54" fill="none"/>
+                                    <path d="M 605 15 C 625 130, 680 220, 695 330 C 710 440, 670 550, 635 645" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+                                    <path d="M 655 245 C 580 250, 480 245, 360 225 L 110 185" stroke="#454950" stroke-width="32" fill="none"/>
+                                    <polygon points="628,245 668,232 662,285" fill="#46962B" stroke="#FFFFFF" stroke-width="3"/>
+                                    <g transform="translate(692, 345) rotate(82)">
+                                        <text x="0" y="0" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-weight="800" font-size="15" text-anchor="middle">Jl. Raya Tangkuban Parahu</text>
+                                    </g>
+                                    <g transform="translate(612, 85) rotate(76)">
+                                        <text x="0" y="0" fill="#FFD100" font-family="JetBrains Mono" font-weight="700" font-size="11" text-anchor="middle">← Subang - T.Parahu</text>
+                                    </g>
+                                    <g transform="translate(652, 575) rotate(106)">
+                                        <text x="0" y="0" fill="#FFD100" font-family="JetBrains Mono" font-weight="700" font-size="11" text-anchor="middle">Lembang - Bandung →</text>
+                                    </g>
+                                    <g transform="translate(715, 130)">
+                                        <circle cx="0" cy="0" r="24" fill="#1E461A" stroke="#FFFFFF" stroke-width="2"/>
+                                        <text x="0" y="3" fill="#FFFFFF" font-family="Anton" font-size="11" text-anchor="middle">PERHUTANI</text>
+                                    </g>
+                                    <g transform="translate(185, 105) rotate(9)">
+                                        <rect x="0" y="0" width="215" height="92" rx="4" fill="#9BA3AE" stroke="#4B5563" stroke-width="3"/>
+                                        <g fill="#E5E7EB" stroke="#1F2937" stroke-width="1.5">
+                                            <rect x="14" y="10" width="16" height="32" rx="3"/>
+                                            <rect x="38" y="10" width="16" height="32" rx="3" fill="#1F2937"/>
+                                            <rect x="62" y="10" width="16" height="32" rx="3"/>
+                                            <rect x="86" y="10" width="16" height="32" rx="3" fill="#374151"/>
+                                            <rect x="110" y="10" width="16" height="32" rx="3"/>
+                                            <rect x="134" y="10" width="16" height="32" rx="3"/>
+                                            <rect x="158" y="10" width="16" height="32" rx="3" fill="#1F2937"/>
+                                            <rect x="182" y="10" width="16" height="32" rx="3"/>
+                                        </g>
+                                    </g>
+                                    <rect x="392" y="255" width="95" height="330" fill="#9CA3AF" stroke="#6B7280" stroke-width="2"/>
+                                    <path d="M 392 375 L 155 375 L 155 470 L 210 535 M 295 375 L 295 495 M 245 375 L 245 485" stroke="#F3F4F6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                    <g transform="translate(505, 290)">
+                                        <rect x="-8" y="-8" width="110" height="105" rx="12" fill="#86EFAC" opacity="0.4"/>
+                                        <path d="M 8 10 C 35 0, 75 12, 85 40 C 95 68, 75 90, 45 88 C 15 86, 0 65, 5 38 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="4"/>
+                                        <path d="M 20 35 Q 45 28 68 38 M 18 58 Q 45 50 70 60" stroke="#BAE6FD" stroke-width="2.5" fill="none"/>
+                                    </g>
+                                    <rect x="492" y="138" width="66" height="54" fill="#374151" stroke="#F9FAFB" stroke-width="2.5"/>
+                                    <line x1="492" y1="165" x2="558" y2="165" stroke="#9CA3AF" stroke-width="1.5"/>
+                                    <polygon points="375,245 395,228 415,245 395,262" fill="#4B5563" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="262" y="275" width="102" height="64" fill="#374151" stroke="#F9FAFB" stroke-width="2.5"/>
+                                    <rect x="270" y="283" width="86" height="48" fill="none" stroke="#9CA3AF" stroke-width="1.5"/>
+                                    <rect x="392" y="275" width="52" height="82" fill="#374151" stroke="#F9FAFB" stroke-width="2.5"/>
+                                    <rect x="418" y="395" width="56" height="42" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="418" y="458" width="62" height="52" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="418" y="535" width="58" height="44" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="322" y="528" width="32" height="48" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="362" y="528" width="32" height="48" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="275" y="405" width="44" height="52" fill="#C2593F" stroke="#FEF3C7" stroke-width="2"/>
+                                    <rect x="275" y="472" width="44" height="52" fill="#C2593F" stroke="#FEF3C7" stroke-width="2"/>
+                                    <rect x="208" y="482" width="54" height="44" fill="#C2593F" stroke="#FEF3C7" stroke-width="2"/>
+                                    <rect x="132" y="395" width="52" height="32" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="102" y="438" width="42" height="28" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="108" y="476" width="44" height="28" transform="rotate(-12 130 490)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="125" y="512" width="44" height="28" transform="rotate(-24 147 526)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="158" y="538" width="44" height="28" transform="rotate(-35 180 552)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="210" y="555" width="42" height="22" fill="#991B1B" stroke="#F9FAFB" stroke-width="2"/>
+                                    <g id="pins-layer-west"></g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- PETA 02: CIKOLE JAYAGIRI RESORT TIMUR -->
+                        <div id="container-map-east" class="hidden bg-[#0D0D0D] border-4 border-[#0D0D0D] p-3 sm:p-4 clip-card-jagged persona-shadow">
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#E60012] text-white px-3 py-2 border-2 border-[#0D0D0D] mb-3">
+                                <div>
+                                    <span class="font-hud font-extrabold text-[10px] text-[#FFD100] uppercase block">MAP 02 // SEKTOR TIMUR (MAIN HALL & LAPANGAN)</span>
+                                    <h3 class="font-anton text-xl sm:text-2xl leading-none tracking-wide">CIKOLE JAYAGIRI RESORT TIMUR</h3>
+                                </div>
+                                <span class="bg-[#0D0D0D] text-[#FFD100] font-hud font-bold text-[10px] px-2 py-1">
+                                    KLIK NOMOR 1 - 21
+                                </span>
+                            </div>
+
+                            <div class="relative w-full bg-[#111111] border-4 border-[#E60012] overflow-hidden">
+                                <div id="custom-img-east-wrap" class="hidden relative">
+                                    <img id="custom-img-east" src="" alt="Denah Cikole Jayagiri Resort Timur" class="w-full h-auto block">
+                                </div>
+
+                                <svg id="svg-map-east" class="w-full h-auto block" viewBox="0 0 800 660" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="800" height="660" fill="#173414"/>
+                                    <path d="M 190 95 L 665 75 L 735 280 L 660 590 L 185 595 L 165 360 Z" fill="#4E9A2F" stroke="#28541A" stroke-width="4"/>
+                                    <path d="M 520 360 Q 640 310 765 340 L 765 625 L 470 625 Q 485 470 520 360 Z" fill="#21491C"/>
+                                    <g fill="#265420" opacity="0.9">
+                                        <circle cx="220" cy="40" r="38"/><circle cx="310" cy="35" r="40"/><circle cx="400" cy="35" r="38"/>
+                                        <circle cx="510" cy="35" r="40"/><circle cx="610" cy="40" r="42"/><circle cx="710" cy="55" r="45"/>
+                                        <circle cx="755" cy="140" r="45"/><circle cx="760" cy="240" r="45"/>
+                                        <circle cx="45" cy="80" r="42"/><circle cx="40" cy="180" r="40"/><circle cx="35" cy="520" r="45"/>
+                                        <circle cx="105" cy="610" r="45"/><circle cx="210" cy="625" r="42"/><circle cx="330" cy="625" r="42"/>
+                                    </g>
+                                    <path d="M 45 140 C 85 240, 125 330, 130 435 C 135 530, 110 595, 90 650" stroke="#36393F" stroke-width="54" fill="none"/>
+                                    <path d="M 45 140 C 85 240, 125 330, 130 435 C 135 530, 110 595, 90 650" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+                                    <polygon points="62,385 112,335 122,415" fill="#46962B" stroke="#FFFFFF" stroke-width="3"/>
+                                    <path d="M 122 395 L 265 405" stroke="#454950" stroke-width="28" fill="none"/>
+                                    <g transform="translate(115, 365) rotate(78)">
+                                        <text x="0" y="0" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-weight="800" font-size="14" text-anchor="middle">Jl. Raya Tangkuban Parahu</text>
+                                    </g>
+                                    <g transform="translate(65, 210) rotate(68)">
+                                        <text x="0" y="0" fill="#FFD100" font-family="JetBrains Mono" font-weight="700" font-size="10" text-anchor="middle">← Subang - T.Parahu</text>
+                                    </g>
+                                    <g transform="translate(112, 575) rotate(102)">
+                                        <text x="0" y="0" fill="#FFD100" font-family="JetBrains Mono" font-weight="700" font-size="10" text-anchor="middle">Lembang - Bandung →</text>
+                                    </g>
+                                    <path d="M 275 385 L 330 375 L 345 520 L 295 520 Z" fill="#9CA3AF" stroke="#6B7280" stroke-width="2"/>
+                                    <path d="M 325 385 L 495 255 L 455 185 L 365 255 L 315 355 Z" fill="#9CA3AF" stroke="#6B7280" stroke-width="2"/>
+                                    <g fill="#E5E7EB" stroke="#111827" stroke-width="1.5">
+                                        <rect x="305" y="425" width="26" height="13" rx="2"/>
+                                        <rect x="307" y="445" width="26" height="13" rx="2" fill="#1F2937"/>
+                                        <rect x="309" y="465" width="26" height="13" rx="2"/>
+                                        <rect x="311" y="485" width="26" height="13" rx="2" fill="#374151"/>
+                                        <rect x="425" y="210" width="14" height="24" rx="2"/>
+                                        <rect x="448" y="225" width="14" height="24" rx="2" fill="#1F2937"/>
+                                    </g>
+                                    <path d="M 485 275 Q 585 245 645 205 T 745 255" stroke="#D1D5DB" stroke-width="12" fill="none" stroke-linecap="round"/>
+                                    <path d="M 575 235 Q 615 110 675 75 T 755 115" stroke="#D1D5DB" stroke-width="10" fill="none" stroke-linecap="round"/>
+                                    <g transform="translate(395, 370)">
+                                        <path d="M 10 25 Q 25 5 45 20 T 75 10 Q 90 25 70 42 T 25 48 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="3"/>
+                                    </g>
+                                    <g transform="translate(415, 295) rotate(-32)">
+                                        <rect x="-52" y="-32" width="104" height="64" fill="#C2593F" stroke="#FEF3C7" stroke-width="2.5"/>
+                                        <rect x="-42" y="-22" width="84" height="44" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
+                                    </g>
+                                    <rect x="325" y="340" width="38" height="32" transform="rotate(-25 344 356)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="335" y="295" width="34" height="28" transform="rotate(-25 352 309)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="255" y="392" width="24" height="22" fill="#991B1B" stroke="#F9FAFB" stroke-width="1.5"/>
+                                    <rect x="172" y="310" width="34" height="32" fill="#C2593F" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="188" y="285" width="22" height="18" fill="#4B5563" stroke="#F9FAFB" stroke-width="1.5"/>
+                                    <rect x="225" y="285" width="24" height="20" fill="#4B5563" stroke="#F9FAFB" stroke-width="1.5"/>
+                                    <polygon points="222,340 238,326 254,340 238,354" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="295" y="125" width="36" height="30" transform="rotate(-15 313 140)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="338" y="105" width="36" height="30" transform="rotate(-10 356 120)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="365" y="175" width="38" height="32" transform="rotate(-15 384 191)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="312" y="205" width="34" height="28" transform="rotate(-20 329 219)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="405" y="105" width="46" height="34" transform="rotate(-8 428 122)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="468" y="100" width="46" height="34" transform="rotate(-8 491 117)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <g transform="translate(382, 42)">
+                                        <rect x="0" y="0" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                        <text x="38" y="14" fill="#0D0D0D" font-family="Plus Jakarta Sans" font-weight="800" font-size="8.5" text-anchor="middle">KAYU MANIS</text>
+                                        <rect x="8" y="19" width="26" height="19" fill="#86EFAC" stroke="#0D0D0D" stroke-width="1.5"/>
+                                        <text x="21" y="32" fill="#0D0D0D" font-family="Anton" font-size="12" text-anchor="middle">1</text>
+                                        <rect x="42" y="19" width="26" height="19" fill="#86EFAC" stroke="#0D0D0D" stroke-width="1.5"/>
+                                        <text x="55" y="32" fill="#0D0D0D" font-family="Anton" font-size="12" text-anchor="middle">2</text>
+                                    </g>
+                                    <g transform="translate(466, 38)">
+                                        <rect x="0" y="0" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5"/>
+                                        <text x="38" y="14" fill="#0D0D0D" font-family="Plus Jakarta Sans" font-weight="800" font-size="8.5" text-anchor="middle">EUCALYPTUS</text>
+                                        <rect x="8" y="19" width="26" height="19" fill="#86EFAC" stroke="#0D0D0D" stroke-width="1.5"/>
+                                        <text x="21" y="32" fill="#0D0D0D" font-family="Anton" font-size="12" text-anchor="middle">1</text>
+                                        <rect x="42" y="19" width="26" height="19" fill="#86EFAC" stroke="#0D0D0D" stroke-width="1.5"/>
+                                        <text x="55" y="32" fill="#0D0D0D" font-family="Anton" font-size="12" text-anchor="middle">2</text>
+                                    </g>
+                                    <rect x="515" y="175" width="48" height="44" transform="rotate(-25 539 197)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <rect x="555" y="115" width="48" height="44" transform="rotate(-25 579 137)" fill="#374151" stroke="#F9FAFB" stroke-width="2"/>
+                                    <text x="255" y="545" fill="#F4ECD8" font-family="Oswald" font-weight="700" font-size="14" opacity="0.85" text-anchor="middle">ARENA LAPANGAN OUTBOUND</text>
+                                    <g id="pins-layer-east"></g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM NAVIGATOR INTEL & DAFTAR KETERANGAN INTERAKTIF -->
+                <div id="intel-column" class="lg:col-span-5 space-y-4">
+                    <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-5 clip-dialogue persona-shadow">
+                        <div class="flex items-start justify-between gap-3 border-b-2 border-[#E60012] pb-3 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div id="intel-badge-num" class="w-13 h-13 px-3 py-2 bg-[#E60012] text-white border-2 border-[#FFD100] font-anton text-2xl sm:text-3xl flex items-center justify-center transform -rotate-3 shrink-0 shadow-[4px_4px_0px_#FFD100]">
+                                    #16
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span id="intel-sector-tag" class="bg-[#FFD100] text-[#0D0D0D] font-hud font-extrabold text-[10px] px-2 py-0.5 uppercase">
+                                            MAP 01 // RESORT BARAT
+                                        </span>
+                                        <span id="intel-cat-tag" class="bg-[#1A1A1A] text-white border border-white/30 font-hud font-bold text-[10px] px-2 py-0.5 uppercase">
+                                            AULA & OUTBOUND
+                                        </span>
+                                    </div>
+                                    <h3 id="intel-title" class="font-anton text-2xl sm:text-3xl tracking-wide text-white mt-1 leading-tight">
+                                        AULA / MEETING ROOM
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="intel-desc" class="text-sm text-gray-200 leading-relaxed font-medium mb-4">
+                            "Gedung pertemuan utama di sektor Cikole Jayagiri Resort (Barat) untuk koordinasi kelompok, briefing awal, dan berteduh saat hujan."
+                        </p>
+
+                        <div class="bg-[#1A1A1A] p-3 border-l-4 border-[#FFD100] space-y-1.5 font-hud text-xs">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gray-400 shrink-0">FUNGSI ACARA:</span>
+                                <span id="intel-func" class="text-[#FFD100] font-bold text-right">Briefing & Koordinasi Tim</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gray-400 shrink-0">CATATAN / GEAR:</span>
+                                <span id="intel-gear" class="text-white font-bold text-right">Kaos Gathering RAH 2 & ID Card</span>
+                            </div>
+                        </div>
+
+                        <div id="intel-jump-wrap" class="hidden mt-3 pt-3 border-t border-white/15">
+                            <button type="button" id="intel-jump-btn" onclick="jumpToLinkedSector()" class="w-full py-2.5 px-4 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-anton text-lg tracking-wider uppercase border-2 border-white cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-right-left"></i>
+                                <span id="intel-jump-text">PINDAH KE PETA SEBERANG</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-4 sm:p-5 persona-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-hud font-bold text-xs text-[#FFD100] uppercase">
+                                <i class="fa-solid fa-list-ol mr-1"></i> KETERANGAN LOKASI RESORT
+                            </span>
+                            <span id="legend-count-badge" class="font-hud text-[11px] text-gray-300">
+                                20 LOKASI
+                            </span>
+                        </div>
+
+                        <div class="relative mb-3">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="map-search-input" oninput="renderLegendList()" placeholder="Cari nomor, Aula, Lapangan, Kayu Manis, Jati..." class="w-full pl-8 pr-8 py-2 bg-[#1A1A1A] text-white border-2 border-white/30 focus:border-[#FFD100] focus:outline-none font-hud text-xs">
+                            <button type="button" onclick="clearMapSearch()" id="btn-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <button type="button" onclick="setCategoryFilter('ALL')" id="cat-btn-ALL" class="cat-filter-btn bg-[#FFD100] text-[#0D0D0D] font-hud font-bold text-[10px] px-2.5 py-1 border border-white cursor-pointer">
+                                SEMUA
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('VENUE')" id="cat-btn-VENUE" class="cat-filter-btn bg-[#1A1A1A] text-white font-hud font-bold text-[10px] px-2.5 py-1 border border-white/25 hover:border-[#FFD100] cursor-pointer">
+                                AULA & OUTBOUND
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('COTTAGE')" id="cat-btn-COTTAGE" class="cat-filter-btn bg-[#1A1A1A] text-white font-hud font-bold text-[10px] px-2.5 py-1 border border-white/25 hover:border-[#FFD100] cursor-pointer">
+                                COTTAGE
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('FACILITY')" id="cat-btn-FACILITY" class="cat-filter-btn bg-[#1A1A1A] text-white font-hud font-bold text-[10px] px-2.5 py-1 border border-white/25 hover:border-[#FFD100] cursor-pointer">
+                                FASILITAS
+                            </button>
+                        </div>
+
+                        <div id="legend-list-container" class="max-h-[340px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 4: PARTY ID (SEARCH BOX APPS SCRIPT + INTERACTIVE CR80 ID CARD)
+             ================================================================= -->
+        <section id="view-rsvp" class="view-section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                
+                <!-- KOLOM KIRI (5 Kolom): HANYA KOLOM SEARCH BOX NAMA DARI APPS SCRIPT -->
+                <div class="lg:col-span-5 bg-[#0D0D0D] text-white border-4 border-[#0D0D0D] p-5 sm:p-7 clip-card-jagged persona-shadow">
+                    <div class="border-b-2 border-[#E60012] pb-3 mb-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-[#FFD100] text-[#0D0D0D] font-hud font-bold text-xs px-2.5 py-0.5 uppercase">
+                                CONFIDANT SEARCH // APPS SCRIPT
+                            </span>
+                            <button type="button" onclick="fetchParticipantsFromAppsScript(true)" class="px-2.5 py-1 bg-[#1A1A1A] hover:bg-[#E60012] text-white border border-white/30 font-hud font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors" title="Sinkronkan ulang data dari Spreadsheet">
+                                <i id="sync-spin-icon" class="fa-solid fa-arrows-rotate"></i>
+                                <span>REFRESH</span>
+                            </button>
+                        </div>
+                        <h2 class="font-anton text-3xl sm:text-4xl tracking-wide mt-2">
+                            CARI <span class="text-[#E60012]">NAMA PERSONEL</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-300 mt-1">
+                            Ketik atau pilih namamu dari database <strong class="text-[#FFD100]">Employee Gathering 2026</strong> untuk mengisi data ID Card otomatis.
+                        </p>
+                    </div>
+
+                    <!-- Status Koneksi Apps Script -->
+                    <div id="apps-script-status-bar" class="mb-4 px-3 py-2 bg-[#1A1A1A] border-l-4 border-[#FFD100] font-hud text-xs flex items-center justify-between gap-2">
+                        <span id="apps-script-status-text" class="text-[#FFD100] font-bold">
+                            <i class="fa-solid fa-spinner fa-spin mr-1"></i> MENARIK DATA DARI APPS SCRIPT...
+                        </span>
+                    </div>
+
+                    <!-- SATU-SATUNYA KOLOM PENGISIAN: SEARCH BOX NAMA -->
+                    <div class="relative">
+                        <label for="search-personel-input" class="block font-hud font-bold text-xs uppercase text-[#FFD100] mb-1.5">
+                            <i class="fa-solid fa-magnifying-glass mr-1"></i> SEARCH BOX NAMA PESERTA
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-user-secret absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E60012] text-base"></i>
+                            <input
+                                type="text"
+                                id="search-personel-input"
+                                autocomplete="off"
+                                placeholder="Ketik nama Anda di sini..."
+                                oninput="handleNameSearchInput()"
+                                onfocus="openSearchDropdown()"
+                                class="w-full pl-10 pr-10 py-3.5 bg-[#1A1A1A] text-white border-3 border-[#FFD100] focus:border-white focus:outline-none font-bold text-sm sm:text-base placeholder-gray-400"
+                            >
+                            <button type="button" id="btn-clear-personel-search" onclick="clearPersonelSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 bg-[#E60012] text-white font-bold text-xs flex items-center justify-center cursor-pointer hover:bg-white hover:text-[#0D0D0D]">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hasil Pencarian Live Dropdown -->
+                        <div id="search-results-dropdown" class="mt-2 bg-[#141414] border-2 border-white/25 max-h-[340px] overflow-y-auto divide-y divide-white/10">
+                            <div class="p-4 text-center font-hud text-xs text-gray-400">
+                                Memuat daftar personel dari Spreadsheet...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN (7 Kolom): INTERACTIVE CR80 PARTY ID CARD + DOWNLOAD JPG -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    <div class="w-full max-w-[400px] bg-[#0D0D0D] text-white px-4 py-2 border-2 border-[#0D0D0D] flex items-center justify-between mb-3 clip-slash">
+                        <span class="font-hud font-bold text-xs text-[#FFD100]">
+                            <i class="fa-solid fa-id-card mr-1"></i> CR80 ID CARD (638 × 1012 PX)
+                        </span>
+                        <span class="font-hud text-[11px] text-gray-300">KLIK FOTO / PANGGILAN</span>
+                    </div>
+
+                    <!-- Stage ID Card dengan Rasio Pas CR80 (638 : 1012) -->
+                    <div id="id-card-stage" class="relative w-full max-w-[400px] aspect-[638/1012] border-4 border-[#0D0D0D] shadow-[14px_14px_0px_#0D0D0D] bg-[#F4ECD8] overflow-hidden">
+                        <!-- Canvas Resolusi Penuh Ukuran ID Card -->
+                        <canvas id="party-id-canvas" width="638" height="1012" class="w-full h-full block"></canvas>
+
+                        <!-- OVERLAY 1: AREA FOTO + TOMBOL UPLOAD FOTO LANGSUNG DI ID CARD -->
+                        <div class="group absolute left-[25.5%] top-[14.8%] w-[49%] h-[30.8%] flex flex-col items-center justify-end p-2 cursor-pointer" onclick="document.getElementById('input-photo').click()" title="Klik untuk Upload Foto">
+                            <input type="file" id="input-photo" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+
+                            <!-- Tombol Filter Komik / Original jika foto sudah diupload -->
+                            <button type="button" id="btn-toggle-photo-filter" onclick="event.stopPropagation(); togglePhotoComicFilter();" class="hidden absolute top-1.5 right-1.5 px-2 py-0.5 bg-[#0D0D0D]/90 hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0D0D0D] border border-white font-hud font-bold text-[9px] uppercase cursor-pointer shadow">
+                                <span id="photo-filter-label">FILTER: KOMIK</span>
+                            </button>
+
+                            <!-- Tombol Upload Foto di bagian bawah frame foto -->
+                            <button type="button" onclick="event.stopPropagation(); document.getElementById('input-photo').click();" class="w-full py-1.5 px-2 bg-[#E60012]/95 hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] border-2 border-[#0D0D0D] font-hud font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_#0D0D0D] transition-all cursor-pointer">
+                                <i class="fa-solid fa-camera"></i>
+                                <span id="upload-photo-btn-text">UPLOAD FOTO</span>
+                            </button>
+                        </div>
+
+                        <!-- OVERLAY 2: INPUT EDITABLE NAMA PANGGILAN LANGSUNG DI PITA KUNING ID CARD -->
+                        <div class="absolute left-[13%] top-[47.1%] w-[74%] h-[5.7%] flex items-center justify-center transform -rotate-[1.8deg]">
+                            <input
+                                type="text"
+                                id="card-nickname-input"
+                                maxlength="18"
+                                value="PANGGILAN"
+                                placeholder="EDIT PANGGILAN"
+                                oninput="updateCardPreview()"
+                                title="Klik untuk mengedit Nama Panggilan Anda"
+                                class="w-full h-full bg-transparent hover:bg-white/35 focus:bg-white/60 text-transparent focus:text-[#0D0D0D] caret-[#E60012] font-anton text-center text-lg sm:text-2xl uppercase tracking-wider focus:outline-none px-6 cursor-text transition-colors"
+                            >
+                            <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 bg-[#0D0D0D] text-[#FFD100] font-hud font-bold text-[8px] px-1.5 py-0.5 uppercase">
+                                <i class="fa-solid fa-pen"></i> EDIT
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Download Format JPG dengan Ukuran Sebesar ID Card -->
+                    <button type="button" onclick="downloadPartyCardJPG()" class="mt-5 w-full max-w-[400px] py-3.5 px-5 bg-[#E60012] hover:bg-[#0D0D0D] text-white hover:text-[#FFD100] font-anton text-xl sm:text-2xl tracking-wider uppercase border-4 border-[#0D0D0D] shadow-[6px_6px_0px_#FFD100] transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-file-image"></i>
+                        <span>DOWNLOAD ID CARD (.JPG)</span>
+                    </button>
+                    <p class="font-hud text-[11px] font-bold mt-2 opacity-80 text-center" style="color: var(--text-primary);">
+                        Format: JPEG (.JPG) • Ukuran Standar ID Card CR80 (638 × 1012 px)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         4. MODAL ZOOM / FULLSCREEN PETA RESORT
+         ===================================================================== -->
+    <div id="map-zoom-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#0D0D0D]/95 p-3 sm:p-6">
+        <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 bg-[#1A1A1A] border-3 border-[#FFD100] px-4 py-2.5 mb-3">
+            <div class="flex items-center gap-2">
+                <span class="bg-[#E60012] text-white font-hud font-bold text-xs px-2.5 py-1">TACTICAL ZOOM</span>
+                <span id="zoom-modal-title" class="font-anton text-xl sm:text-2xl text-white tracking-wide">CIKOLE JAYAGIRI RESORT</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="adjustModalZoom(-0.25)" class="px-3 py-1.5 bg-[#0D0D0D] hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] font-hud font-bold text-xs border border-white cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i> ZOOM -
+                </button>
+                <span id="zoom-level-text" class="font-hud font-bold text-xs text-[#FFD100] px-2">100%</span>
+                <button type="button" onclick="adjustModalZoom(0.25)" class="px-3 py-1.5 bg-[#0D0D0D] hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] font-hud font-bold text-xs border border-white cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> ZOOM +
+                </button>
+                <button type="button" onclick="resetModalZoom()" class="px-3 py-1.5 bg-[#0D0D0D] hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] font-hud font-bold text-xs border border-white cursor-pointer">
+                    RESET
+                </button>
+                <button type="button" onclick="closeMapZoomModal()" class="px-3.5 py-1.5 bg-[#E60012] hover:bg-white text-white hover:text-[#0D0D0D] font-anton text-base border border-white cursor-pointer ml-2">
+                    TUTUP ✕
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-6xl w-full mx-auto flex-grow overflow-auto border-4 border-[#FFD100] bg-[#111111] flex items-start justify-center p-4">
+            <div id="zoom-modal-canvas-wrap" class="origin-top transition-transform duration-150" style="transform: scale(1);">
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         5. ALL-OUT ATTACK! FULL-SCREEN CELEBRATION OVERLAY
+         ===================================================================== -->
+    <div id="all-out-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#E60012] bg-stripes p-4 overflow-hidden">
+        <div class="absolute inset-0 bg-[#0D0D0D] clip-slash opacity-90 transform -rotate-3 scale-110"></div>
+        
+        <div class="relative z-10 max-w-2xl w-full text-center p-6 sm:p-10 border-8 border-[#FFD100] bg-[#E60012] shadow-[16px_16px_0px_#0D0D0D] animate-slam">
+            <div class="inline-block bg-[#0D0D0D] text-[#FFD100] font-hud font-bold text-xs sm:text-sm px-4 py-1 mb-3 tracking-widest uppercase transform -rotate-2">
+                ★ AREA JAKARTA TIMUR 1 • RAH 2 TEAM ★
+            </div>
+            <h2 id="aoa-headline" class="font-anton text-5xl sm:text-7xl text-white tracking-tight leading-none drop-shadow-[6px_6px_0px_#0D0D0D] transform -rotate-2">
+                ALL-OUT ATTACK!
+            </h2>
+            <p id="aoa-subline" class="font-anton text-2xl sm:text-4xl text-[#FFD100] mt-3 tracking-wide drop-shadow-[3px_3px_0px_#0D0D0D]">
+                SOLID, SINERGI, BERPRESTASI!
+            </p>
+            <div class="mt-6 bg-[#0D0D0D] text-white p-4 font-hud text-sm sm:text-base font-bold border-2 border-white">
+                <p id="aoa-message">Misi Employee Gathering To Cikole siap dieksekusi dengan kekuatan penuh!</p>
+            </div>
+            <button onclick="closeAllOutAttack()" class="mt-6 px-8 py-3 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-anton text-2xl tracking-wider border-4 border-[#0D0D0D] shadow-[6px_6px_0px_#0D0D0D] cursor-pointer">
+                LANJUTKAN MISI <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-[#0D0D0D] text-white border-4 border-[#FFD100] px-5 py-3 shadow-[6px_6px_0px_#E60012] font-hud font-bold text-xs sm:text-sm items-center gap-3">
+        <i class="fa-solid fa-circle-check text-[#00FF66] text-lg"></i>
+        <span id="toast-text">Notifikasi</span>
+    </div>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t-4 border-[#0D0D0D] bg-[#0D0D0D] text-white py-4 px-4 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-hud text-xs">
+            <div>
+                <span class="text-[#FFD100] font-bold">EMPLOYEE GATHERING AREA JAKARTA TIMUR 1</span> — CIKOLE JAYAGIRI RESORT
+            </div>
+            <div class="text-gray-400">
+                RAH 2 TEAM • <span class="text-[#E60012] font-bold">SOLID, SINERGI, BERPRESTASI</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: WEB AUDIO SFX, RUNDOWN MONA-BUS, 2 MAPS & APPS SCRIPT ID CARD
+         ===================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. WEB AUDIO API SYNTHESIZER (EFEK SUARA UI PERSONA)
+        // -----------------------------------------------------------------
+        let audioCtx = null;
+        let sfxEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSFX(type) {
+            if (!sfxEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'hover') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(680, now);
+                    osc.frequency.exponentialRampToValueAtTime(1150, now + 0.045);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'slash') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.14);
+                    gain.gain.setValueAtTime(0.13, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                } else if (type === 'confirm') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.07);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.14);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.34);
+                } else if (type === 'attack') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.46);
+                }
+            } catch (e) {
+                console.warn('Audio skipped:', e);
+            }
+        }
+
+        function toggleSFX() {
+            sfxEnabled = !sfxEnabled;
+            const icon = document.getElementById('sfx-icon');
+            const label = document.getElementById('sfx-label');
+            const btn = document.getElementById('btn-sfx-toggle');
+
+            if (sfxEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'SFX: ON';
+                btn.style.backgroundColor = '#E60012';
+                playSFX('confirm');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.textContent = 'SFX: OFF';
+                btn.style.backgroundColor = '#333333';
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 2. RUNDOWN DATA & PERSONA 5 MONA-BUS CONVOY ANIMATION
+        // -----------------------------------------------------------------
+        const convoyScheduleData = [
+            {
+                day: 'DAY 1',
+                time: '07:00 - 10:00',
+                bus1: 'Perjalanan Menuju Cikole',
+                bus2: 'Perjalanan Menuju Cikole',
+                bus3: 'Perjalanan Menuju Cikole',
+                merged23: true,
+                merged123: true,
+                pos1: { x: 245, y: 125 },
+                pos2: { x: 350, y: 155 },
+                pos3: { x: 385, y: 170 }
+            },
+            {
+                day: 'DAY 1',
+                time: '10:00 - 11:30',
+                bus1: 'Free Time (Belanja Oleh-oleh)',
+                bus2: 'Tiba di Lokasi (Jayagiri Resort)',
+                bus3: 'Tiba di Lokasi (Jayagiri Resort)',
+                merged23: true,
+                merged123: false,
+                pos1: { x: 345, y: 108 },
+                pos2: { x: 590, y: 138 },
+                pos3: { x: 645, y: 162 }
+            },
+            {
+                day: 'DAY 1',
+                time: '11:30 - 12:30',
+                bus1: 'Makan Siang',
+                bus2: 'Makan Siang',
+                bus3: 'Makan Siang',
+                merged23: true,
+                merged123: true,
+                pos1: { x: 575, y: 132 },
+                pos2: { x: 625, y: 145 },
+                pos3: { x: 665, y: 165 }
+            },
+            {
+                day: 'DAY 1',
+                time: '12:30 - 14:30',
+                bus1: 'Fun Games',
+                bus2: 'Fun Games',
+                bus3: 'Fun Games',
+                merged23: true,
+                merged123: true,
+                pos1: { x: 580, y: 158 },
+                pos2: { x: 625, y: 172 },
+                pos3: { x: 665, y: 150 }
+            },
+            {
+                day: 'DAY 1',
+                time: '14:30 - 18:30',
+                bus1: 'Free Time',
+                bus2: 'Free Time',
+                bus3: 'Free Time',
+                merged23: true,
+                merged123: true,
+                pos1: { x: 575, y: 140 },
+                pos2: { x: 625, y: 132 },
+                pos3: { x: 665, y: 155 }
+            },
+            {
+                day: 'DAY 1',
+                time: '18:30 - 21:30',
+                bus1: 'Gala Diner',
+                bus2: 'Gala Diner',
+                bus3: 'Gala Diner',
+                merged23: true,
+                merged123: true,
+                pos1: { x: 585, y: 148 },
+                pos2: { x: 625, y: 160 },
+                pos3: { x: 660, y: 142 }
+            },
+            {
+                day: 'DAY 1',
+                time: '21:30',
+                bus1: 'Perjalan Kembali ke Jakarta',
+                bus2: 'Istirahat',
+                bus3: 'Istirahat',
+                merged23: true,
+                merged123: false,
+                pos1: { x: 290, y: 242 },
+                pos2: { x: 610, y: 142 },
+                pos3: { x: 650, y: 158 }
+            },
+            {
+                day: 'DAY 2',
+                time: '06:00 - 09:00',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Free Time (Fun Tracking)',
+                bus3: 'Free Time (Fun Tracking)',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 605, y: 132 },
+                pos3: { x: 650, y: 155 }
+            },
+            {
+                day: 'DAY 2',
+                time: '09:00 - 10:30',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Free Time (Persiapan Checkout)',
+                bus3: 'Free Time (Persiapan Checkout)',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 615, y: 148 },
+                pos3: { x: 655, y: 165 }
+            },
+            {
+                day: 'DAY 2',
+                time: '10:30 - 11:30',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Perjalanan Menuju Bandung',
+                bus3: 'Perjalanan Menuju Bandung',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 645, y: 245 },
+                pos3: { x: 668, y: 265 }
+            },
+            {
+                day: 'DAY 2',
+                time: '11:30 - 12:30',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Makan Siang',
+                bus3: 'Makan Siang',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 560, y: 312 },
+                pos3: { x: 595, y: 326 }
+            },
+            {
+                day: 'DAY 2',
+                time: '12:30 - 14:30',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Free Time (Paris Van Java)',
+                bus3: 'Free Time (Paris Van Java)',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 332, y: 318 },
+                pos3: { x: 368, y: 332 }
+            },
+            {
+                day: 'DAY 2',
+                time: '14:30',
+                bus1: 'Selesai (Sudah di Jakarta)',
+                bus2: 'Perjalanan Kembali ke Jakarta',
+                bus3: 'Perjalanan Kembali ke Jakarta',
+                bus1Inactive: true,
+                merged23: true,
+                merged123: false,
+                pos1: { x: 95, y: 222 },
+                pos2: { x: 205, y: 268 },
+                pos3: { x: 235, y: 285 }
+            }
+        ];
+
+        let activeScheduleIndex = 0;
+        let activeBusFocus = 'ALL';
+        let activeDayFilter = 'ALL';
+        let busAutoplayTimer = null;
+
+        function selectScheduleSlot(index, skipSfx = false) {
+            if (!skipSfx) playSFX('confirm');
+            activeScheduleIndex = index;
+            const slot = convoyScheduleData[index];
+            if (!slot) return;
+
+            // Update posisi Mona-Bus di Radar SVG
+            const b1 = document.getElementById('sprite-bus1');
+            const b2 = document.getElementById('sprite-bus2');
+            const b3 = document.getElementById('sprite-bus3');
+            if (b1) b1.setAttribute('transform', `translate(${slot.pos1.x}, ${slot.pos1.y})`);
+            if (b2) b2.setAttribute('transform', `translate(${slot.pos2.x}, ${slot.pos2.y})`);
+            if (b3) b3.setAttribute('transform', `translate(${slot.pos3.x}, ${slot.pos3.y})`);
+
+            // Update Panel Telemetri
+            document.getElementById('radar-active-clock').textContent = `${slot.day} • ${slot.time}`;
+            document.getElementById('telemetry-day-badge').textContent = slot.day;
+            document.getElementById('telemetry-time').textContent = slot.time;
+            document.getElementById('telemetry-bus1').textContent = slot.bus1;
+            document.getElementById('telemetry-bus2').textContent = slot.bus2;
+            document.getElementById('telemetry-bus3').textContent = slot.bus3;
+
+            renderRundownMatrix();
+        }
+
+        function stepScheduleSlot(delta) {
+            const next = (activeScheduleIndex + delta + convoyScheduleData.length) % convoyScheduleData.length;
+            selectScheduleSlot(next);
+        }
+
+        function toggleBusAutoplay() {
+            playSFX('slash');
+            const btn = document.getElementById('btn-autoplay-bus');
+            const icon = document.getElementById('autoplay-icon');
+            const label = document.getElementById('autoplay-label');
+
+            if (busAutoplayTimer) {
+                clearInterval(busAutoplayTimer);
+                busAutoplayTimer = null;
+                btn.className = 'px-3 py-2 bg-[#FFD100] hover:bg-white text-[#0D0D0D] font-hud font-bold text-xs border-2 border-white flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#E60012]';
+                icon.className = 'fa-solid fa-play';
+                label.textContent = 'SIMULASI RUTE: OFF';
+            } else {
+                btn.className = 'px-3 py-2 bg-[#00FF66] text-[#0D0D0D] font-hud font-bold text-xs border-2 border-white flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#E60012]';
+                icon.className = 'fa-solid fa-pause';
+                label.textContent = 'SIMULASI RUTE: ON';
+                stepScheduleSlot(1);
+                busAutoplayTimer = setInterval(() => stepScheduleSlot(1), 2200);
+            }
+        }
+
+        function setBusFocus(focus) {
+            playSFX('hover');
+            activeBusFocus = focus;
+
+            ['ALL', 'BUS1', 'BUS2', 'BUS3'].forEach(key => {
+                const btn = document.getElementById(`bus-focus-${key}`);
+                if (key === focus) {
+                    btn.classList.add('ring-2', 'ring-white', 'scale-[1.02]');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-white', 'scale-[1.02]');
+                }
+            });
+
+            const show1 = focus === 'ALL' || focus === 'BUS1';
+            const show2 = focus === 'ALL' || focus === 'BUS2';
+            const show3 = focus === 'ALL' || focus === 'BUS3';
+
+            document.getElementById('path-bus1').style.opacity = show1 ? '0.95' : '0.12';
+            document.getElementById('sprite-bus1').style.opacity = show1 ? '1' : '0.18';
+
+            document.getElementById('path-bus2').style.opacity = show2 ? '0.95' : '0.12';
+            document.getElementById('sprite-bus2').style.opacity = show2 ? '1' : '0.18';
+
+            document.getElementById('path-bus3').style.opacity = show3 ? '0.9' : '0.12';
+            document.getElementById('sprite-bus3').style.opacity = show3 ? '1' : '0.18';
+        }
+
+        function filterRundownDay(day) {
+            playSFX('hover');
+            activeDayFilter = day;
+            document.querySelectorAll('.day-filter-btn').forEach(btn => {
+                btn.className = 'day-filter-btn px-2.5 py-1 bg-[#1A1A1A] text-white border border-white/30 cursor-pointer';
+            });
+            const activeId = day === 'ALL' ? 'day-filter-ALL' : (day === 'DAY 1' ? 'day-filter-DAY1' : 'day-filter-DAY2');
+            document.getElementById(activeId).className = 'day-filter-btn px-2.5 py-1 bg-[#FFD100] text-[#0D0D0D] border border-white cursor-pointer';
+            renderRundownMatrix();
+        }
+
+        function renderRundownMatrix() {
+            const tbody = document.getElementById('rundown-matrix-body');
+            if (!tbody) return;
+
+            let html = '';
+            let lastDay = '';
+
+            convoyScheduleData.forEach((row, idx) => {
+                if (activeDayFilter !== 'ALL' && row.day !== activeDayFilter) return;
+
+                if (row.day !== lastDay) {
+                    lastDay = row.day;
+                    html += `
+                        <tr class="bg-[#00E5FF] text-[#0D0D0D] font-anton text-base tracking-widest">
+                            <td colspan="4" class="border-2 border-[#0D0D0D] py-1.5 px-3">${row.day}</td>
+                        </tr>
+                    `;
+                }
+
+                const isSelected = idx === activeScheduleIndex;
+                const rowBg = isSelected ? 'bg-[#FFD100] text-[#0D0D0D] font-extrabold' : 'bg-[#1A1A1A] hover:bg-[#262626] text-white';
+                const bus1Cell = row.bus1Inactive
+                    ? `<td class="border border-white/20 p-2.5 bg-[#333333] text-gray-400 italic text-xs">—</td>`
+                    : `<td class="border border-white/20 p-2.5">${row.bus1}</td>`;
+
+                if (row.merged123) {
+                    html += `
+                        <tr onclick="selectScheduleSlot(${idx})" class="${rowBg} cursor-pointer transition-colors">
+                            <td class="border border-white/20 p-2.5 font-bold whitespace-nowrap">${row.time}</td>
+                            <td colspan="3" class="border border-white/20 p-2.5">${row.bus1}</td>
+                        </tr>
+                    `;
+                } else {
+                    html += `
+                        <tr onclick="selectScheduleSlot(${idx})" class="${rowBg} cursor-pointer transition-colors">
+                            <td class="border border-white/20 p-2.5 font-bold whitespace-nowrap">${row.time}</td>
+                            ${bus1Cell}
+                            <td colspan="2" class="border border-white/20 p-2.5">${row.bus2}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // -----------------------------------------------------------------
+        // 3. DATA LENGKAP 2 PETA CIKOLE JAYAGIRI RESORT (BARAT & TIMUR)
+        // -----------------------------------------------------------------
+        const resortMapData = {
+            west: [
+                { num: 1, name: 'Receptionist', cat: 'FACILITY', catLabel: 'FASILITAS', x: 418, y: 315, func: 'Pos Check-in Utama & Koordinasi Panitia', gear: 'Data Peserta & Kunci Cottage', desc: 'Meja resepsionis dan pusat informasi resmi Cikole Jayagiri Resort (Barat). Tempat pengambilan kunci kamar dan koordinasi panitia.' },
+                { num: 2, name: 'Cottage Kakia', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 446, y: 416, func: 'Unit Penginapan Peserta', gear: 'Kunci Cottage & Perlengkapan Pribadi', desc: 'Unit penginapan Cottage Kakia di sisi timur jalan utama dalam resort, dekat dengan area kolam renang dan Receptionist.' },
+                { num: 3, name: 'Cottage Jengjen', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 449, y: 484, func: 'Unit Penginapan Peserta', gear: 'Kunci Cottage & Jaket Hangat', desc: 'Unit penginapan Cottage Jengjen berkapasitas rombongan di deretan kanan jalur paving utama.' },
+                { num: 4, name: 'Cottage Tisuk', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 447, y: 557, func: 'Unit Penginapan Peserta', gear: 'Kunci Cottage & Perlengkapan Mandi', desc: 'Unit penginapan Cottage Tisuk di sudut tenggara area penginapan Sektor Barat dengan suasana tenang.' },
+                { num: 5, name: 'Cottage Lombok II', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 378, y: 552, func: 'Unit Penginapan Peserta', gear: 'Kunci Cottage & Jaket Tebal', desc: 'Unit penginapan Cottage Lombok II di bagian selatan tengah resort, berdampingan dengan Cottage Lombok I.' },
+                { num: 6, name: 'Cottage Lombok I', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 338, y: 552, func: 'Unit Penginapan Peserta', gear: 'Kunci Cottage & Perlengkapan Pribadi', desc: 'Unit penginapan Cottage Lombok I dengan akses jalan setapak langsung menuju Aula dan area tengah.' },
+                { num: 7, name: 'Cottage Kayu I', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 297, y: 431, func: 'Cluster Cottage Tengah', gear: 'Kunci Cottage & Alas Kaki Santai', desc: 'Unit Cottage Kayu I beratap terakota di area taman tengah, sangat strategis menuju Aula dan Mushola.' },
+                { num: 8, name: 'Cottage Kayu II', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 297, y: 498, func: 'Cluster Cottage Tengah', gear: 'Kunci Cottage & Jaket Hangat', desc: 'Unit Cottage Kayu II di tengah taman hijau Sektor Barat, dikelilingi jalur setapak batu.' },
+                { num: 9, name: 'Cottage Kayu III', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 235, y: 504, func: 'Cluster Cottage Tengah', gear: 'Kunci Cottage & Perlengkapan Pribadi', desc: 'Unit Cottage Kayu III yang menghadap ke taman tengah dan dekat dengan jalur deret Cottage Jati.' },
+                { num: 10, name: 'Lombok III (atas/bawah)', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 158, y: 411, func: 'Unit Penginapan Bertingkat', gear: 'Kunci Lantai Atas / Bawah', desc: 'Unit penginapan bertingkat (Lantai Atas & Lantai Bawah) di sisi barat daya taman utama.' },
+                { num: 11, name: 'Cottage Jati I', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 123, y: 452, func: 'Deret Cottage Barat', gear: 'Kunci Cottage & Jaket Tebal', desc: 'Unit pertama dari deretan melengkung Cottage Jati di sisi barat resort yang rindang oleh pohon pinus.' },
+                { num: 12, name: 'Cottage Jati II', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 130, y: 490, func: 'Deret Cottage Barat', gear: 'Kunci Cottage & Perlengkapan Pribadi', desc: 'Unit kedua dari deretan Cottage Jati dengan pemandangan langsung ke taman hijau tengah.' },
+                { num: 13, name: 'Cottage Jati III', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 147, y: 526, func: 'Deret Cottage Barat', gear: 'Kunci Cottage & Jaket Hangat', desc: 'Unit ketiga dari deretan Cottage Jati yang terhubung langsung oleh jalur setapak putih.' },
+                { num: 14, name: 'Cottage Jati IV', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 180, y: 552, func: 'Deret Cottage Barat', gear: 'Kunci Cottage & Perlengkapan Mandi', desc: 'Unit keempat di ujung selatan deret Cottage Jati, berdekatan dengan fasilitas MCK.' },
+                { num: 15, name: 'MCK', cat: 'FACILITY', catLabel: 'FASILITAS', x: 231, y: 566, func: 'Fasilitas Toilet & Bilas Sektor Barat', gear: 'Peralatan Mandi Pribadi', desc: 'Fasilitas MCK (Mandi, Cuci, Kakus) tambahan di area selatan taman untuk peserta kegiatan luar ruang.' },
+                { num: 16, name: 'Aula / Meeting Room', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 313, y: 307, func: 'Gedung Pertemuan & Briefing Sektor Barat', gear: 'Kaos Gathering RAH 2 & ID Card', desc: 'Gedung Aula / Meeting Room utama di Cikole Jayagiri Resort (Barat) untuk koordinasi kelompok, briefing, dan sesi indoor.' },
+                { num: 17, name: 'Mushola', cat: 'FACILITY', catLabel: 'FASILITAS', x: 395, y: 245, func: 'Area Ibadah Dekat Gerbang Utama', gear: 'Perlengkapan Sholat', desc: 'Fasilitas Mushola di sisi utara Aula yang mudah dijangkau dari seluruh cottage maupun area parkir.' },
+                { num: 18, name: 'Cafe', cat: 'FACILITY', catLabel: 'FASILITAS', x: 525, y: 165, func: 'Area Santai & Kopi Dekat Akses Jalan', gear: 'Jaket Hangat', desc: 'Area Cafe di sisi timur laut dekat Jl. Raya Tangkuban Parahu untuk menikmati kopi panas dan kudapan sore.' },
+                { num: 19, name: 'Parkir Area', cat: 'FACILITY', catLabel: 'FASILITAS', x: 290, y: 150, func: 'Area Parkir Bus & Kendaraan Peserta Barat', gear: 'Tiket Parkir / Koordinasi Driver', desc: 'Area parkir luas di bagian utara resort untuk menampung bus rombongan dan kendaraan pribadi Area Jakarta Timur 1.' },
+                { num: 20, name: 'Camping, TreeTop', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 715, y: 265, func: 'Area Camping & Wahana TreeTop Seberang Jalan', gear: 'Sepatu Olahraga & Pakaian Lapangan', desc: 'Akses penyebrangan di timur Jl. Raya Tangkuban Parahu menuju area Camping Ground & wahana outbound TreeTop (Sektor Timur).', jumpTo: 'east', jumpNum: 18 }
+            ],
+            east: [
+                { num: 1, name: 'Receptionist', cat: 'FACILITY', catLabel: 'FASILITAS', x: 344, y: 356, func: 'Meja Informasi & Registrasi Sektor Timur', gear: 'ID Card Peserta RAH 2', desc: 'Pos Receptionist utama Cikole Jayagiri Resort Timur, terletak strategis di jalur penghubung antara area parkir dan Aula.' },
+                { num: 2, name: 'Cottage Puspa / Cottage Mahoni', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 313, y: 140, func: 'Unit Penginapan Timur Utara', gear: 'Kunci Cottage & Jaket Tebal', desc: 'Cluster penginapan Cottage Puspa dan Cottage Mahoni di area hutan pinus bagian utara Sektor Timur.' },
+                { num: 3, name: 'Cottage Tectona', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 356, y: 120, func: 'Unit Penginapan Timur Utara', gear: 'Kunci Cottage & Perlengkapan Pribadi', desc: 'Unit penginapan Cottage Tectona di dataran tinggi utara resort dengan udara pegunungan yang sejuk.' },
+                { num: 4, name: 'Cottage Pinus / Cottage Agathis', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 384, y: 191, func: 'Unit Penginapan Timur Utara', gear: 'Kunci Cottage & Jaket Hangat', desc: 'Unit penginapan Cottage Pinus dan Cottage Agathis yang dikelilingi pohon pinus tinggi.' },
+                { num: 5, name: 'Cottage Surian (Kayu Manis 1-2)', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 428, y: 122, func: 'Unit Penginapan Blok Kayu Manis 1 & 2', gear: 'Kunci Blok Kayu Manis 1 / 2', desc: 'Unit Cottage Surian yang terbagi menjadi blok kamar KAYU MANIS 1 dan KAYU MANIS 2 di sisi utara.' },
+                { num: 6, name: 'Cottage Cemara (Eucalyptus 1-2)', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 491, y: 117, func: 'Unit Penginapan Blok Eucalyptus 1 & 2', gear: 'Kunci Blok Eucalyptus 1 / 2', desc: 'Unit Cottage Cemara yang terbagi menjadi blok kamar EUCALYPTUS 1 dan EUCALYPTUS 2 berdampingan dengan Cottage Surian.' },
+                { num: 7, name: 'Cottage Kaliandra 1, 2, 3', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 539, y: 197, func: 'Cluster Penginapan Timur (3 Unit)', gear: 'Kunci Cottage Kaliandra 1/2/3', desc: 'Deretan unit penginapan Cottage Kaliandra 1, 2, dan 3 di sisi timur laut dekat jalur menuju wahana TreeTop.' },
+                { num: 8, name: 'Cottage Accasia 1, 2, 3', cat: 'COTTAGE', catLabel: 'COTTAGE', x: 579, y: 137, func: 'Cluster Penginapan Timur (3 Unit)', gear: 'Kunci Cottage Accasia 1/2/3', desc: 'Deretan unit penginapan Cottage Accasia 1, 2, dan 3 di sudut timur laut kawasan penginapan Sektor Timur.' },
+                { num: 9, name: 'Aula / Meeting Room', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 415, y: 295, func: 'Main Hall Gala Dinner, Malam Keakraban & Doorprize', gear: 'Kaos Gathering RAH 2 & Jaket', desc: 'Aula utama beratap terakota besar di jantung Sektor Timur! Lokasi puncak Malam Keakraban, Gala Dinner, dan pembagian Doorprize RAH 2 TEAM.' },
+                { num: 10, name: 'Pos Tiket', cat: 'FACILITY', catLabel: 'FASILITAS', x: 267, y: 403, func: 'Gerbang Masuk Utama Resort Timur', gear: 'Koordinasi Panitia / Gelang Akses', desc: 'Pos Tiket gerbang masuk utama dari arah Jl. Raya Tangkuban Parahu menuju area parkir dan lapangan Cikole Jayagiri Resort Timur.' },
+                { num: 11, name: 'Mushola', cat: 'FACILITY', catLabel: 'FASILITAS', x: 189, y: 326, func: 'Fasilitas Ibadah Utama Sektor Timur', gear: 'Perlengkapan Sholat', desc: 'Bangunan Mushola utama Sektor Timur di sisi barat daya taman, berdampingan dengan Tempat Wudhu dan Shelter.' },
+                { num: 12, name: 'Tempat Wudhu', cat: 'FACILITY', catLabel: 'FASILITAS', x: 199, y: 294, func: 'Area Wudhu Samping Mushola', gear: 'Alas Kaki Anti Slip', desc: 'Fasilitas tempat wudhu bersih tepat di sebelah utara Mushola Sektor Timur.' },
+                { num: 13, name: 'MCK', cat: 'FACILITY', catLabel: 'FASILITAS', x: 237, y: 295, func: 'Fasilitas Sanitasi & Kamar Mandi Umum', gear: 'Perlengkapan Mandi Pribadi', desc: 'Fasilitas toilet dan kamar mandi umum di area tengah (dekat Mushola) serta di sisi selatan dekat Lapangan Outbound.' },
+                { num: 14, name: 'Shelter', cat: 'FACILITY', catLabel: 'FASILITAS', x: 238, y: 340, func: 'Gazebo / Titik Kumpul Teduh Peserta', gear: 'Botol Minum Pribadi', desc: 'Shelter / gazebo terbuka untuk istirahat sejenak peserta setelah aktivitas lapangan atau menunggu giliran permainan.' },
+                { num: 15, name: 'Unit Care', cat: 'FACILITY', catLabel: 'FASILITAS', x: 352, y: 309, func: 'Pos Kesehatan & P3K Tim Gathering', gear: 'Obat-obatan Pribadi (jika ada)', desc: 'Pos Unit Care (kesehatan & P3K) tepat di sebelah barat Aula untuk memastikan kondisi seluruh peserta tetap prima.' },
+                { num: 16, name: 'Parkir Area', cat: 'FACILITY', catLabel: 'FASILITAS', x: 318, y: 455, func: 'Area Parkir Kendaraan & Bus Sektor Timur', gear: 'Koordinasi Driver', desc: 'Area parkir kendaraan di dekat Pos Tiket serta plaza parkir atas di depan Aula Sektor Timur.' },
+                { num: 17, name: 'Lapangan', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 245, y: 505, func: 'Arena Utama Outbound, Fun Games & Senam Pagi', gear: 'Sepatu Olahraga, Topi & Kaos RAH 2', desc: 'Hamparan lapangan rumput luas di bagian selatan Sektor Timur! Titik pusat Ice Breaking, Senam Pagi, dan kompetisi Team Building RAH 2 TEAM.' },
+                { num: 18, name: 'Camping Ground', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 752, y: 112, func: 'Area Tenda & Api Unggun Malam', gear: 'Jaket Tebal, Senter & Sepatu Trekking', desc: 'Zona Camping Ground di dataran tinggi timur laut hutan pinus untuk pengalaman berkemah dan suasana api unggun.' },
+                { num: 19, name: 'TreeTop', cat: 'VENUE', catLabel: 'AULA & OUTBOUND', x: 742, y: 265, func: 'Wahana Outbound Ketinggian / Flying Fox', gear: 'Sepatu Tertutup & Sabuk Pengaman', desc: 'Wahana petualangan ketinggian TreeTop (jembatan tali & flying fox) di jalur hutan pinus timur.' },
+                { num: 20, name: 'Cikole Jayagiri Barat', cat: 'FACILITY', catLabel: 'FASILITAS', x: 52, y: 455, func: 'Akses Penyebrangan ke Map 01 Resort Barat', gear: 'Waspada Lalu Lintas Jalan Raya', desc: 'Akses menyeberang Jl. Raya Tangkuban Parahu menuju kawasan Cikole Jayagiri Resort (Barat) — Map 01.', jumpTo: 'west', jumpNum: 16 },
+                { num: 21, name: 'Area Taman Kolam', cat: 'FACILITY', catLabel: 'FASILITAS', x: 440, y: 398, func: 'Area Kolam & Spot Foto Santai Dekat Aula', gear: 'Kamera / Smartphone', desc: 'Taman asri dengan kolam hias di sisi tenggara Aula, spot favorit untuk foto tim RAH 2 TEAM.' }
+            ]
+        };
+
+        let activeMapSector = 'west';
+        let selectedMapKey = 'west';
+        let selectedPointNum = 16;
+        let activeCategoryFilter = 'ALL';
+        let customMapImages = { west: null, east: null };
+        let photoMapMode = false;
+
+        function renderAllMapPins() {
+            renderSectorPins('west', 'pins-layer-west');
+            renderSectorPins('east', 'pins-layer-east');
+        }
+
+        function renderSectorPins(sector, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const points = resortMapData[sector];
+            container.innerHTML = points.map(pt => {
+                const isSelected = (selectedMapKey === sector && selectedPointNum === pt.num);
+                const radius = isSelected ? 17 : 12.5;
+                const fillColor = isSelected ? '#FFD100' : (pt.cat === 'VENUE' ? '#E60012' : '#DC2626');
+                const strokeColor = isSelected ? '#0D0D0D' : '#FFFFFF';
+                const textColor = isSelected ? '#0D0D0D' : '#FFFFFF';
+
+                return `
+                    <g class="cursor-pointer" onclick="selectResortPoint('${sector}', ${pt.num})" onmouseenter="playSFX('hover')">
+                        ${isSelected ? `
+                            <circle cx="${pt.x}" cy="${pt.y}" r="24" fill="none" stroke="#FFD100" stroke-width="3.5" opacity="0.9">
+                                <animate attributeName="r" from="16" to="32" dur="1.2s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" from="1" to="0" dur="1.2s" repeatCount="indefinite"/>
+                            </circle>
+                        ` : ''}
+                        <circle cx="${pt.x}" cy="${pt.y}" r="${radius}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${isSelected ? 3.5 : 2}"/>
+                        <text x="${pt.x}" y="${pt.y + 4.5}" fill="${textColor}" font-family="Anton, sans-serif" font-size="${isSelected ? 15 : 12}" text-anchor="middle" pointer-events="none">${pt.num}</text>
+                    </g>
+                `;
+            }).join('');
+        }
+
+        function selectResortPoint(sector, num, skipSfx = false) {
+            if (!skipSfx) playSFX('confirm');
+            selectedMapKey = sector;
+            selectedPointNum = num;
+
+            if (activeMapSector !== 'split' && activeMapSector !== sector) {
+                setMapViewMode(sector, true);
+            }
+
+            const point = resortMapData[sector].find(p => p.num === num);
+            if (!point) return;
+
+            document.getElementById('intel-badge-num').textContent = `#${point.num}`;
+            document.getElementById('intel-sector-tag').textContent = sector === 'west' ? 'MAP 01 // RESORT BARAT' : 'MAP 02 // RESORT TIMUR';
+            document.getElementById('intel-cat-tag').textContent = point.catLabel;
+            document.getElementById('intel-title').textContent = point.name.toUpperCase();
+            document.getElementById('intel-desc').textContent = `"${point.desc}"`;
+            document.getElementById('intel-func').textContent = point.func;
+            document.getElementById('intel-gear').textContent = point.gear;
+
+            const jumpWrap = document.getElementById('intel-jump-wrap');
+            const jumpText = document.getElementById('intel-jump-text');
+            if (point.jumpTo) {
+                jumpWrap.classList.remove('hidden');
+                jumpText.textContent = point.jumpTo === 'east'
+                    ? 'BUKA MAP 02: RESORT TIMUR →'
+                    : '← BUKA MAP 01: RESORT BARAT';
+                jumpWrap.dataset.targetSector = point.jumpTo;
+                jumpWrap.dataset.targetNum = point.jumpNum;
+            } else {
+                jumpWrap.classList.add('hidden');
+            }
+
+            renderAllMapPins();
+            renderLegendList();
+        }
+
+        function jumpToLinkedSector() {
+            const jumpWrap = document.getElementById('intel-jump-wrap');
+            const targetSector = jumpWrap.dataset.targetSector;
+            const targetNum = parseInt(jumpWrap.dataset.targetNum, 10) || 1;
+            if (targetSector) {
+                if (activeMapSector !== 'split') {
+                    setMapViewMode(targetSector, true);
+                }
+                selectResortPoint(targetSector, targetNum);
+                showToast(`Berpindah ke ${targetSector === 'east' ? 'Map 02: Resort Timur' : 'Map 01: Resort Barat'}`);
+            }
+        }
+
+        function setMapViewMode(mode, skipSfx = false) {
+            if (!skipSfx) playSFX('slash');
+            activeMapSector = mode;
+
+            const westBox = document.getElementById('container-map-west');
+            const eastBox = document.getElementById('container-map-east');
+            const mapsWrapper = document.getElementById('maps-wrapper');
+            const mapsCol = document.getElementById('maps-column');
+            const intelCol = document.getElementById('intel-column');
+
+            ['west', 'east', 'split'].forEach(m => {
+                const btn = document.getElementById(`btn-map-${m}`);
+                if (m === mode) {
+                    btn.className = 'map-mode-btn bg-[#FFD100] text-[#0D0D0D] border-2 border-white p-2.5 sm:p-3 font-hud font-bold text-xs sm:text-sm text-left flex items-center justify-between cursor-pointer shadow-[4px_4px_0px_#E60012]';
+                } else {
+                    btn.className = 'map-mode-btn bg-[#1A1A1A] text-white border-2 border-white/30 hover:border-[#FFD100] p-2.5 sm:p-3 font-hud font-bold text-xs sm:text-sm text-left flex items-center justify-between cursor-pointer';
+                }
+            });
+
+            if (mode === 'west') {
+                westBox.classList.remove('hidden');
+                eastBox.classList.add('hidden');
+                mapsWrapper.className = 'grid grid-cols-1 gap-5';
+                mapsCol.className = 'lg:col-span-7 space-y-5';
+                intelCol.className = 'lg:col-span-5 space-y-4';
+                if (selectedMapKey !== 'west') selectResortPoint('west', 16, true);
+            } else if (mode === 'east') {
+                westBox.classList.add('hidden');
+                eastBox.classList.remove('hidden');
+                mapsWrapper.className = 'grid grid-cols-1 gap-5';
+                mapsCol.className = 'lg:col-span-7 space-y-5';
+                intelCol.className = 'lg:col-span-5 space-y-4';
+                if (selectedMapKey !== 'east') selectResortPoint('east', 9, true);
+            } else if (mode === 'split') {
+                westBox.classList.remove('hidden');
+                eastBox.classList.remove('hidden');
+                mapsWrapper.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+                mapsCol.className = 'lg:col-span-12 space-y-5';
+                intelCol.className = 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start';
+            }
+
+            renderLegendList();
+        }
+
+        function setCategoryFilter(cat) {
+            playSFX('hover');
+            activeCategoryFilter = cat;
+            ['ALL', 'VENUE', 'COTTAGE', 'FACILITY'].forEach(c => {
+                const btn = document.getElementById(`cat-btn-${c}`);
+                if (c === cat) {
+                    btn.className = 'cat-filter-btn bg-[#FFD100] text-[#0D0D0D] font-hud font-bold text-[10px] px-2.5 py-1 border border-white cursor-pointer';
+                } else {
+                    btn.className = 'cat-filter-btn bg-[#1A1A1A] text-white font-hud font-bold text-[10px] px-2.5 py-1 border border-white/25 hover:border-[#FFD100] cursor-pointer';
+                }
+            });
+            renderLegendList();
+        }
+
+        function clearMapSearch() {
+            const input = document.getElementById('map-search-input');
+            input.value = '';
+            renderLegendList();
+        }
+
+        function renderLegendList() {
+            const container = document.getElementById('legend-list-container');
+            const searchInput = document.getElementById('map-search-input');
+            const clearBtn = document.getElementById('btn-clear-search');
+            const countBadge = document.getElementById('legend-count-badge');
+
+            const query = (searchInput.value || '').trim().toLowerCase();
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let combinedList = [];
+            if (activeMapSector === 'west') {
+                combinedList = resortMapData.west.map(item => ({ ...item, sector: 'west', sectorShort: 'BARAT' }));
+            } else if (activeMapSector === 'east') {
+                combinedList = resortMapData.east.map(item => ({ ...item, sector: 'east', sectorShort: 'TIMUR' }));
+            } else {
+                combinedList = [
+                    ...resortMapData.west.map(item => ({ ...item, sector: 'west', sectorShort: 'BARAT' })),
+                    ...resortMapData.east.map(item => ({ ...item, sector: 'east', sectorShort: 'TIMUR' }))
+                ];
+            }
+
+            const filtered = combinedList.filter(item => {
+                const matchCat = activeCategoryFilter === 'ALL' || item.cat === activeCategoryFilter;
+                const matchQuery = !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    String(item.num) === query ||
+                    item.func.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            countBadge.textContent = `${filtered.length} LOKASI`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 text-center font-hud text-xs text-gray-400 border border-dashed border-white/20">
+                        Lokasi "${searchInput.value}" tidak ditemukan pada sektor ini.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isSelected = (selectedMapKey === item.sector && selectedPointNum === item.num);
+                const badgeBg = item.sector === 'west' ? 'bg-[#FFD100] text-[#0D0D0D]' : 'bg-[#E60012] text-white';
+
+                return `
+                    <button type="button" onclick="selectResortPoint('${item.sector}', ${item.num})" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 border transition-all cursor-pointer ${isSelected ? 'bg-[#FFD100] text-[#0D0D0D] border-white font-extrabold' : 'bg-[#1A1A1A] hover:bg-[#262626] text-white border-white/15'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 h-6 rounded-full flex items-center justify-center font-anton text-xs shrink-0 ${isSelected ? 'bg-[#0D0D0D] text-[#FFD100]' : 'bg-[#E60012] text-white'}">
+                                ${item.num}
+                            </span>
+                            <span class="font-hud text-xs truncate">${item.name}</span>
+                        </div>
+                        <span class="font-hud font-bold text-[9px] px-1.5 py-0.5 shrink-0 ${isSelected ? 'bg-[#0D0D0D] text-white' : badgeBg}">
+                            ${item.sectorShort}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function loadSavedCustomMaps() {
+            try {
+                const savedWest = localStorage.getItem('cikole_custom_map_west');
+                const savedEast = localStorage.getItem('cikole_custom_map_east');
+                if (savedWest) customMapImages.west = savedWest;
+                if (savedEast) customMapImages.east = savedEast;
+
+                if (customMapImages.west || customMapImages.east) {
+                    applyCustomMapImages();
+                    document.getElementById('btn-toggle-photo-mode').classList.remove('hidden');
+                }
+            } catch (e) {
+                console.warn('LocalStorage unavailable:', e);
+            }
+        }
+
+        function handleCustomMapUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const targetSector = activeMapSector === 'east' ? 'east' : 'west';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                customMapImages[targetSector] = dataUrl;
+                try {
+                    localStorage.setItem(`cikole_custom_map_${targetSector}`, dataUrl);
+                } catch (err) {
+                    console.warn('Image too large for localStorage, kept in memory');
+                }
+                photoMapMode = true;
+                applyCustomMapImages();
+                document.getElementById('btn-toggle-photo-mode').classList.remove('hidden');
+                playSFX('confirm');
+                showToast(`Foto denah asli dimuat untuk ${targetSector === 'west' ? 'Map 01 (Barat)' : 'Map 02 (Timur)'}!`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyCustomMapImages() {
+            const westWrap = document.getElementById('custom-img-west-wrap');
+            const westImg = document.getElementById('custom-img-west');
+            const westSvg = document.getElementById('svg-map-west');
+
+            const eastWrap = document.getElementById('custom-img-east-wrap');
+            const eastImg = document.getElementById('custom-img-east');
+            const eastSvg = document.getElementById('svg-map-east');
+
+            const modeLabel = document.getElementById('photo-mode-label');
+
+            if (photoMapMode) {
+                modeLabel.textContent = 'MODE: FOTO ASLI';
+                if (customMapImages.west) {
+                    westImg.src = customMapImages.west;
+                    westWrap.classList.remove('hidden');
+                    westSvg.classList.add('hidden');
+                }
+                if (customMapImages.east) {
+                    eastImg.src = customMapImages.east;
+                    eastWrap.classList.remove('hidden');
+                    eastSvg.classList.add('hidden');
+                }
+            } else {
+                modeLabel.textContent = 'MODE: PETA INTERAKTIF';
+                westWrap.classList.add('hidden');
+                westSvg.classList.remove('hidden');
+                eastWrap.classList.add('hidden');
+                eastSvg.classList.remove('hidden');
+            }
+        }
+
+        function togglePhotoMapMode() {
+            playSFX('slash');
+            photoMapMode = !photoMapMode;
+            applyCustomMapImages();
+            showToast(photoMapMode ? 'Menampilkan Foto Denah Asli' : 'Menampilkan Peta Interaktif SVG');
+        }
+
+        let currentModalZoom = 1;
+        function openMapZoomModal() {
+            playSFX('confirm');
+            const modal = document.getElementById('map-zoom-modal');
+            const wrap = document.getElementById('zoom-modal-canvas-wrap');
+            const title = document.getElementById('zoom-modal-title');
+
+            const targetSector = selectedMapKey || 'west';
+            title.textContent = targetSector === 'west'
+                ? 'MAP 01: CIKOLE JAYAGIRI RESORT (BARAT)'
+                : 'MAP 02: CIKOLE JAYAGIRI RESORT TIMUR';
+
+            if (photoMapMode && customMapImages[targetSector]) {
+                wrap.innerHTML = `<img src="${customMapImages[targetSector]}" class="max-w-none w-[900px] h-auto block border-2 border-white">`;
+            } else {
+                const sourceSvg = document.getElementById(targetSector === 'west' ? 'svg-map-west' : 'svg-map-east');
+                const clonedSvg = sourceSvg.cloneNode(true);
+                clonedSvg.removeAttribute('id');
+                clonedSvg.style.width = '920px';
+                clonedSvg.style.height = 'auto';
+                wrap.innerHTML = '';
+                wrap.appendChild(clonedSvg);
+            }
+
+            currentModalZoom = 1;
+            updateModalZoomTransform();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMapZoomModal() {
+            playSFX('slash');
+            const modal = document.getElementById('map-zoom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function adjustModalZoom(delta) {
+            playSFX('hover');
+            currentModalZoom = Math.min(2.5, Math.max(0.75, currentModalZoom + delta));
+            updateModalZoomTransform();
+        }
+
+        function resetModalZoom() {
+            playSFX('hover');
+            currentModalZoom = 1;
+            updateModalZoomTransform();
+        }
+
+        function updateModalZoomTransform() {
+            const wrap = document.getElementById('zoom-modal-canvas-wrap');
+            const label = document.getElementById('zoom-level-text');
+            wrap.style.transform = `scale(${currentModalZoom})`;
+            label.textContent = `${Math.round(currentModalZoom * 100)}%`;
+        }
+
+        // -----------------------------------------------------------------
+        // 4. SPLASH SCREEN, THEME SWITCHER & TAB NAVIGATION
+        // -----------------------------------------------------------------
+        function enterMission() {
+            initAudio();
+            playSFX('confirm');
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            splash.style.transform = 'scale(1.06)';
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 400);
+        }
+
+        let currentTheme = 'phantom';
+        function toggleTheme() {
+            playSFX('slash');
+            const root = document.documentElement;
+            const label = document.getElementById('theme-label');
+
+            if (currentTheme === 'phantom') {
+                currentTheme = 'cikole';
+                root.setAttribute('data-theme', 'cikole');
+                label.textContent = 'TEMA: KAOS CIKOLE';
+                showToast('Tema diubah ke KAOS CIKOLE (Khaki #9E7B4F & Hitam)');
+            } else {
+                currentTheme = 'phantom';
+                root.removeAttribute('data-theme');
+                label.textContent = 'TEMA: PHANTOM RED';
+                showToast('Tema diubah ke PHANTOM RED (Persona 5 Style)');
+            }
+        }
+
+        function switchTab(tabId) {
+            playSFX('slash');
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('block');
+            });
+
+            document.querySelectorAll('.cmd-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetSec = document.getElementById('view-' + tabId);
+            const targetBtn = document.getElementById('nav-' + tabId);
+            if (targetSec) {
+                targetSec.classList.remove('hidden');
+                targetSec.classList.add('block', 'animate-slam');
+            }
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+
+            if (tabId === 'rsvp') {
+                updateCardPreview();
+            }
+        }
+
+        // 3D Parallax Hero Card
+        const parallaxCard = document.getElementById('parallax-card');
+        if (parallaxCard) {
+            parallaxCard.addEventListener('mousemove', (e) => {
+                const rect = parallaxCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                parallaxCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            parallaxCard.addEventListener('mouseleave', () => {
+                parallaxCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        }
+
+        // -----------------------------------------------------------------
+        // 5. PARTY ID: TARIK DATA DARI GOOGLE APPS SCRIPT & SEARCH BOX NAMA
+        // -----------------------------------------------------------------
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdnp4pi6Y10_Emy0l7gs_0heUOG6QlaEDi1qu8WBETdKVAFS0dqgzAVCkJqB2Z0QB-lQ/exec';
+
+        let participantsData = [];
+        let selectedParticipant = {
+            nama: 'PILIH NAMA PERSONEL',
+            role: '-',
+            unit: '-',
+            kaosSize: '-',
+            bus: '-',
+            room: '-'
+        };
+
+        let uploadedUserImage = null;
+        let useComicFilter = true;
+
+        function normalizeKey(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        function pickField(normMap, candidates, fallback = '-') {
+            for (const key of candidates) {
+                if (normMap[key] !== undefined && normMap[key] !== null && String(normMap[key]).trim() !== '') {
+                    return String(normMap[key]).trim();
+                }
+            }
+            return fallback;
+        }
+
+        function normalizeAppsScriptPayload(payload) {
+            let rows = [];
+            if (Array.isArray(payload)) {
+                rows = payload;
+            } else if (payload && typeof payload === 'object') {
+                const arrayProp = ['data', 'records', 'rows', 'items', 'result', 'users', 'peserta']
+                    .find(k => Array.isArray(payload[k]));
+                if (arrayProp) {
+                    rows = payload[arrayProp];
+                }
+            }
+
+            if (!Array.isArray(rows) || rows.length === 0) return [];
+
+            // Jika format 2D Array [[header1, header2...], [val1, val2...]]
+            if (Array.isArray(rows[0])) {
+                const headers = rows[0].map(h => String(h || '').trim());
+                rows = rows.slice(1).map(r => {
+                    const obj = {};
+                    headers.forEach((h, idx) => {
+                        if (h) obj[h] = r[idx];
+                    });
+                    return obj;
+                });
+            }
+
+            const normalized = [];
+            rows.forEach(item => {
+                if (!item || typeof item !== 'object') return;
+                const normMap = {};
+                Object.keys(item).forEach(k => {
+                    normMap[normalizeKey(k)] = item[k];
+                });
+
+                const nama = pickField(normMap, [
+                    'namapersonel', 'namapegawai', 'namapeserta', 'namalengkap', 'nama', 'name', 'fullname'
+                ], '');
+
+                if (!nama || nama.toLowerCase() === 'nama' || nama.toLowerCase() === 'nama pegawai') return;
+
+                normalized.push({
+                    nama: nama,
+                    role: pickField(normMap, ['role', 'posisi', 'jabatan', 'peran', 'tipepegawai'], '-'),
+                    unit: pickField(normMap, ['unit', 'outlet', 'divisi', 'cabang', 'unitkerja', 'departemen'], '-'),
+                    kaosSize: pickField(normMap, ['kaossize', 'ukurankaos', 'sizekaos', 'kaos', 'size', 'ukuran'], '-'),
+                    bus: pickField(normMap, ['bus', 'nobus', 'nomorbus', 'armada', 'kendaraan'], '-'),
+                    room: pickField(normMap, ['room', 'kamar', 'nokamar', 'nomorkamar', 'cottage', 'penginapan'], '-')
+                });
+            });
+
+            normalized.sort((a, b) => a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }));
+            return normalized;
+        }
+
+        function fetchViaJsonpFallback(url) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__p5AppsScriptCb_' + Date.now();
+                const script = document.createElement('script');
+                const timeout = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('JSONP timeout'));
+                }, 12000);
+
+                function cleanup() {
+                    clearTimeout(timeout);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = function(data) {
+                    cleanup();
+                    resolve(data);
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${cbName}`;
+                script.onerror = function() {
+                    cleanup();
+                    reject(new Error('JSONP script error'));
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchParticipantsFromAppsScript(manualRefresh = false) {
+            const statusText = document.getElementById('apps-script-status-text');
+            const spinIcon = document.getElementById('sync-spin-icon');
+            const dropdown = document.getElementById('search-results-dropdown');
+
+            if (spinIcon) spinIcon.classList.add('fa-spin');
+            if (statusText) {
+                statusText.className = 'text-[#FFD100] font-bold';
+                statusText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> MENARIK DATA DARI APPS SCRIPT...';
+            }
+
+            try {
+                let rawJson = null;
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, {
+                        method: 'GET',
+                        redirect: 'follow'
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const text = await res.text();
+                    rawJson = JSON.parse(text);
+                } catch (fetchErr) {
+                    // Fallback JSONP apabila browser memblokir CORS pada file lokal
+                    rawJson = await fetchViaJsonpFallback(APPS_SCRIPT_URL);
+                }
+
+                participantsData = normalizeAppsScriptPayload(rawJson);
+
+                if (participantsData.length > 0) {
+                    statusText.className = 'text-[#00FF66] font-bold';
+                    statusText.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> TERHUBUNG • ${participantsData.length} PERSONEL`;
+
+                    const counterEl = document.getElementById('rsvp-counter');
+                    if (counterEl) {
+                        counterEl.textContent = `${participantsData.length} Anggota`;
+                    }
+
+                    renderSearchDropdownResults();
+                    if (manualRefresh) {
+                        playSFX('confirm');
+                        showToast(`Berhasil menarik ${participantsData.length} data peserta dari Spreadsheet!`);
+                    }
+                } else {
+                    throw new Error('Data kosong dari Apps Script');
+                }
+            } catch (err) {
+                console.error('Apps Script fetch error:', err);
+                statusText.className = 'text-[#FF6B78] font-bold';
+                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> GAGAL MEMUAT DATA • KLIK REFRESH`;
+                if (dropdown) {
+                    dropdown.innerHTML = `
+                        <div class="p-4 text-center font-hud text-xs text-gray-300 space-y-2">
+                            <p class="text-[#FF6B78] font-bold">Tidak dapat menarik data dari Apps Script.</p>
+                            <p class="text-[11px] text-gray-400">Pastikan Web App Apps Script sudah di-deploy dengan akses <strong>"Anyone"</strong> dan mengembalikan JSON array data peserta.</p>
+                            <button type="button" onclick="fetchParticipantsFromAppsScript(true)" class="px-3 py-1.5 bg-[#FFD100] text-[#0D0D0D] font-bold text-xs cursor-pointer">
+                                COBA LAGI
+                            </button>
+                        </div>
+                    `;
+                }
+            } finally {
+                if (spinIcon) spinIcon.classList.remove('fa-spin');
+            }
+        }
+
+        function handleNameSearchInput() {
+            const input = document.getElementById('search-personel-input');
+            const clearBtn = document.getElementById('btn-clear-personel-search');
+            if (input.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderSearchDropdownResults();
+        }
+
+        function openSearchDropdown() {
+            renderSearchDropdownResults();
+        }
+
+        function clearPersonelSearch() {
+            playSFX('hover');
+            const input = document.getElementById('search-personel-input');
+            const clearBtn = document.getElementById('btn-clear-personel-search');
+            input.value = '';
+            clearBtn.classList.add('hidden');
+            renderSearchDropdownResults();
+            input.focus();
+        }
+
+        function renderSearchDropdownResults() {
+            const dropdown = document.getElementById('search-results-dropdown');
+            const input = document.getElementById('search-personel-input');
+            if (!dropdown) return;
+
+            if (participantsData.length === 0) return;
+
+            const q = (input.value || '').trim().toLowerCase();
+            const matches = q
+                ? participantsData.filter(p =>
+                    p.nama.toLowerCase().includes(q) ||
+                    p.unit.toLowerCase().includes(q) ||
+                    p.role.toLowerCase().includes(q)
+                )
+                : participantsData;
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = `
+                    <div class="p-4 text-center font-hud text-xs text-gray-400">
+                        Nama "<span class="text-white font-bold">${input.value}</span>" tidak ditemukan di Spreadsheet.
+                    </div>
+                `;
+                return;
+            }
+
+            dropdown.innerHTML = matches.map((p, i) => {
+                const isSelected = selectedParticipant.nama === p.nama && selectedParticipant.unit === p.unit;
+                return `
+                    <button type="button" onclick="selectParticipantByIndex(${participantsData.indexOf(p)})" onmouseenter="playSFX('hover')" class="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${isSelected ? 'bg-[#FFD100] text-[#0D0D0D] font-extrabold' : 'hover:bg-[#E60012] text-white'}">
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs sm:text-sm truncate uppercase">${p.nama}</div>
+                            <div class="font-hud text-[10px] truncate ${isSelected ? 'text-[#0D0D0D]/80' : 'text-gray-400'}">
+                                ${p.unit} • ${p.role}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0 font-hud text-[10px] font-bold">
+                            <span class="px-1.5 py-0.5 ${isSelected ? 'bg-[#0D0D0D] text-[#FFD100]' : 'bg-[#262626] text-[#FFD100]'}">
+                                ${p.bus}
+                            </span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectParticipantByIndex(idx) {
+            const person = participantsData[idx];
+            if (!person) return;
+
+            playSFX('confirm');
+            selectedParticipant = { ...person };
+
+            const searchInput = document.getElementById('search-personel-input');
+            const clearBtn = document.getElementById('btn-clear-personel-search');
+            searchInput.value = person.nama;
+            clearBtn.classList.remove('hidden');
+
+            // Isi default Nama Panggilan dari kata pertama nama peserta (tetap bisa diedit sendiri)
+            const nickInput = document.getElementById('card-nickname-input');
+            const firstWord = person.nama.trim().split(/\s+/)[0] || 'PANGGILAN';
+            nickInput.value = firstWord.toUpperCase();
+
+            renderSearchDropdownResults();
+            updateCardPreview();
+            showToast(`Data ${person.nama} dimuat ke Party ID Card!`);
+        }
+
+        // -----------------------------------------------------------------
+        // 6. UPLOAD FOTO & RENDER CR80 PARTY ID CARD (638 x 1012 PX)
+        // -----------------------------------------------------------------
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    uploadedUserImage = img;
+                    document.getElementById('upload-photo-btn-text').textContent = 'GANTI FOTO';
+                    document.getElementById('btn-toggle-photo-filter').classList.remove('hidden');
+                    playSFX('confirm');
+                    showToast('Foto berhasil dipasang pada ID Card!');
+                    updateCardPreview();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function togglePhotoComicFilter() {
+            playSFX('slash');
+            useComicFilter = !useComicFilter;
+            document.getElementById('photo-filter-label').textContent = useComicFilter ? 'FILTER: KOMIK' : 'FILTER: ORIGINAL';
+            updateCardPreview();
+        }
+
+        function fitTextOnCanvas(ctx, text, maxWidth, startSize, minSize, fontFamily) {
+            let size = startSize;
+            while (size > minSize) {
+                ctx.font = `bold ${size}px ${fontFamily}`;
+                if (ctx.measureText(text).width <= maxWidth) break;
+                size -= 2;
+            }
+            ctx.font = `bold ${size}px ${fontFamily}`;
+            return size;
+        }
+
+        function updateCardPreview() {
+            const canvas = document.getElementById('party-id-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            // Ukuran standar CR80 Vertical ID Card (300 DPI: 638 x 1012 px)
+            const W = 638;
+            const H = 1012;
+
+            const namaPersonel = (selectedParticipant.nama || 'PILIH NAMA PERSONEL').toUpperCase();
+            const roleText = (selectedParticipant.role || '-').toUpperCase();
+            const unitText = (selectedParticipant.unit || '-').toUpperCase();
+            const kaosText = (selectedParticipant.kaosSize || '-').toUpperCase();
+            const busText = (selectedParticipant.bus || '-').toUpperCase();
+            const roomText = (selectedParticipant.room || '-').toUpperCase();
+
+            const rawNickname = document.getElementById('card-nickname-input')?.value || '';
+            const nickname = (rawNickname.trim() || 'PANGGILAN').toUpperCase();
+
+            // 1. Background Dasar Krem Hangat (Solid untuk ekspor JPG bersih)
+            ctx.fillStyle = '#F4ECD8';
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Pola Halftone Komik Persona
+            ctx.fillStyle = 'rgba(17, 17, 17, 0.08)';
+            for (let x = 12; x < W; x += 16) {
+                for (let y = 12; y < H; y += 16) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 3. Slash Diagonal Merah Khas Persona 5 di belakang foto
+            ctx.fillStyle = '#E60012';
+            ctx.beginPath();
+            ctx.moveTo(0, 145);
+            ctx.lineTo(W, 95);
+            ctx.lineTo(W, 505);
+            ctx.lineTo(0, 555);
+            ctx.closePath();
+            ctx.fill();
+
+            // 4. Bingkai Luar Tebal Hitam
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 16;
+            ctx.strokeRect(8, 8, W - 16, H - 16);
+
+            // 5. Header Atas ID Card
+            ctx.fillStyle = '#0D0D0D';
+            ctx.beginPath();
+            ctx.moveTo(22, 22);
+            ctx.lineTo(W - 22, 22);
+            ctx.lineTo(W - 22, 112);
+            ctx.lineTo(22, 132);
+            ctx.closePath();
+            ctx.fill();
+
+            // Lubang Lanyard ID Card di Puncak Tengah
+            ctx.fillStyle = '#F4ECD8';
+            ctx.beginPath();
+            ctx.roundRect(W / 2 - 42, 30, 84, 14, 7);
+            ctx.fill();
+            ctx.strokeStyle = '#FFD100';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFD100';
+            ctx.font = 'bold 18px "JetBrains Mono", monospace';
+            ctx.fillText('EMPLOYEE GATHERING • TO CIKOLE', 40, 74);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 34px "Anton", sans-serif';
+            ctx.fillText('RAH 2 TEAM // OFFICIAL PARTY ID', 40, 112);
+
+            // 6. Kotak Foto Peserta (Koordinat selaras dengan overlay tombol Upload Foto: left 25.5%, top 14.8%, w 49%, h 30.8%)
+            const photoX = Math.round(W * 0.255); // ~163
+            const photoY = Math.round(H * 0.148); // ~150
+            const photoW = Math.round(W * 0.49);  // ~312
+            const photoH = Math.round(H * 0.308); // ~312
+
+            // Drop shadow foto
+            ctx.fillStyle = '#0D0D0D';
+            ctx.fillRect(photoX + 12, photoY + 12, photoW, photoH);
+
+            ctx.fillStyle = '#1A1A1A';
+            ctx.fillRect(photoX, photoY, photoW, photoH);
+
+            if (uploadedUserImage) {
+                const offCanvas = document.createElement('canvas');
+                offCanvas.width = photoW;
+                offCanvas.height = photoH;
+                const offCtx = offCanvas.getContext('2d');
+
+                const scale = Math.max(photoW / uploadedUserImage.width, photoH / uploadedUserImage.height);
+                const drawW = uploadedUserImage.width * scale;
+                const drawH = uploadedUserImage.height * scale;
+                const offsetX = (photoW - drawW) / 2;
+                const offsetY = (photoH - drawH) / 2;
+
+                offCtx.drawImage(uploadedUserImage, offsetX, offsetY, drawW, drawH);
+
+                if (useComicFilter) {
+                    const imgData = offCtx.getImageData(0, 0, photoW, photoH);
+                    const data = imgData.data;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const avg = (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11);
+                        if (avg > 140) {
+                            data[i] = 244;
+                            data[i + 1] = 236;
+                            data[i + 2] = 216;
+                        } else if (avg > 82) {
+                            data[i] = 230;
+                            data[i + 1] = 0;
+                            data[i + 2] = 18;
+                        } else {
+                            data[i] = 13;
+                            data[i + 1] = 13;
+                            data[i + 2] = 13;
+                        }
+                    }
+                    offCtx.putImageData(imgData, 0, 0);
+                }
+
+                ctx.drawImage(offCanvas, photoX, photoY);
+            } else {
+                // Siluet Phantom Thief default sebelum foto diupload
+                ctx.fillStyle = '#9E7B4F';
+                ctx.fillRect(photoX, photoY, photoW, photoH);
+
+                const cx = photoX + photoW / 2;
+                ctx.fillStyle = '#0D0D0D';
+                ctx.beginPath();
+                ctx.arc(cx, photoY + 110, 52, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(cx - 102, photoY + photoH);
+                ctx.quadraticCurveTo(cx, photoY + 175, cx + 102, photoY + photoH);
+                ctx.fill();
+
+                // Topeng Kuning Persona
+                ctx.fillStyle = '#FFD100';
+                ctx.beginPath();
+                ctx.moveTo(cx - 48, photoY + 102);
+                ctx.lineTo(cx + 48, photoY + 95);
+                ctx.lineTo(cx + 38, photoY + 120);
+                ctx.lineTo(cx - 38, photoY + 124);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(photoX, photoY, photoW, photoH);
+
+            // 7. Pita Nama Panggilan (Editable oleh Peserta - selaras dengan top: 47.1%, height: 5.7%)
+            const ribbonY = Math.round(H * 0.50); // ~506
+            ctx.save();
+            ctx.translate(W / 2, ribbonY);
+            ctx.rotate(-0.031);
+            ctx.fillStyle = '#FFD100';
+            ctx.fillRect(-230, -28, 460, 56);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 5;
+            ctx.strokeRect(-230, -28, 460, 56);
+
+            ctx.fillStyle = '#0D0D0D';
+            ctx.textAlign = 'center';
+            fitTextOnCanvas(ctx, `"${nickname}"`, 410, 34, 20, '"Anton", sans-serif');
+            ctx.fillText(`"${nickname}"`, 0, 12);
+            ctx.restore();
+
+            // 8. Blok Data Lengkap dari Spreadsheet (Nama Personel, Role, Unit, Kaos Size, Bus, Room)
+            const leftPad = 40;
+            const contentW = W - 80;
+
+            // NAMA PERSONEL
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#E60012';
+            ctx.font = 'bold 16px "JetBrains Mono", monospace';
+            ctx.fillText('NAMA PERSONEL:', leftPad, 578);
+
+            ctx.fillStyle = '#0D0D0D';
+            fitTextOnCanvas(ctx, namaPersonel, contentW, 38, 22, '"Anton", sans-serif');
+            ctx.fillText(namaPersonel, leftPad, 618);
+
+            ctx.fillStyle = '#0D0D0D';
+            ctx.fillRect(leftPad, 632, contentW, 4);
+
+            // ROLE & UNIT (2 Baris Jelas & Rapi)
+            ctx.font = 'bold 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#555555';
+            ctx.fillText('ROLE:', leftPad, 662);
+            ctx.fillStyle = '#0D0D0D';
+            fitTextOnCanvas(ctx, roleText, contentW - 75, 20, 14, '"JetBrains Mono", monospace');
+            ctx.fillText(roleText, leftPad + 72, 662);
+
+            ctx.font = 'bold 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#555555';
+            ctx.fillText('UNIT:', leftPad, 694);
+            ctx.fillStyle = '#0D0D0D';
+            fitTextOnCanvas(ctx, unitText, contentW - 75, 20, 14, '"JetBrains Mono", monospace');
+            ctx.fillText(unitText, leftPad + 72, 694);
+
+            // 3 KOTAK TAKTIS PERSONA: KAOS SIZE | BUS | ROOM
+            const boxY = 720;
+            const boxH = 126;
+            const gap = 14;
+            const boxW = Math.floor((contentW - gap * 2) / 3);
+
+            const badges = [
+                { label: 'KAOS SIZE', value: kaosText, bg: '#0D0D0D', labelCol: '#FFD100', valCol: '#FFFFFF' },
+                { label: 'BUS', value: busText, bg: '#E60012', labelCol: '#FFD100', valCol: '#FFFFFF' },
+                { label: 'ROOM', value: roomText, bg: '#0D0D0D', labelCol: '#00E5FF', valCol: '#FFD100' }
+            ];
+
+            badges.forEach((b, idx) => {
+                const bx = leftPad + idx * (boxW + gap);
+
+                // Bayangan kotak
+                ctx.fillStyle = '#0D0D0D';
+                ctx.fillRect(bx + 5, boxY + 5, boxW, boxH);
+
+                // Kotak utama
+                ctx.fillStyle = b.bg;
+                ctx.fillRect(bx, boxY, boxW, boxH);
+                ctx.strokeStyle = '#0D0D0D';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(bx, boxY, boxW, boxH);
+
+                // Label atas
+                ctx.textAlign = 'center';
+                ctx.fillStyle = b.labelCol;
+                ctx.font = 'bold 15px "JetBrains Mono", monospace';
+                ctx.fillText(b.label, bx + boxW / 2, boxY + 30);
+
+                // Garis pemisah tipis
+                ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                ctx.fillRect(bx + 14, boxY + 40, boxW - 28, 2);
+
+                // Nilai dari Spreadsheet (auto-fit agar muat nomor kamar/cottage/bus)
+                ctx.fillStyle = b.valCol;
+                fitTextOnCanvas(ctx, b.value, boxW - 18, 34, 15, '"Anton", sans-serif');
+                ctx.fillText(b.value, bx + boxW / 2, boxY + 94);
+            });
+
+            // 9. Footer Bawah ID Card
+            ctx.fillStyle = '#0D0D0D';
+            ctx.fillRect(22, H - 122, W - 44, 100);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFD100';
+            ctx.font = 'bold 26px "Anton", sans-serif';
+            ctx.fillText('AREA JAKARTA TIMUR 1 • TO CIKOLE', W / 2, H - 76);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 16px "JetBrains Mono", monospace';
+            ctx.fillText('★ RAH 2 TEAM: SOLID, SINERGI, BERPRESTASI ★', W / 2, H - 42);
+        }
+
+        function downloadPartyCardJPG() {
+            playSFX('confirm');
+            updateCardPreview();
+            const canvas = document.getElementById('party-id-canvas');
+            const cleanName = (selectedParticipant.nama || 'RAH2_MEMBER')
+                .toUpperCase()
+                .replace(/[^A-Z0-9]+/g, '_')
+                .replace(/^_|_$/g, '');
+
+            const link = document.createElement('a');
+            link.download = `PARTY_ID_CIKOLE_${cleanName || 'PESERTA'}.jpg`;
+            // Ekspor sebagai format JPG (image/jpeg) dengan ukuran penuh CR80 ID Card (638 x 1012 px)
+            link.href = canvas.toDataURL('image/jpeg', 0.96);
+            link.click();
+            showToast('ID Card (.JPG 638×1012 px) berhasil diunduh!');
+        }
+
+        // -----------------------------------------------------------------
+        // 7. ALL-OUT ATTACK CELEBRATION & TOAST HELPER
+        // -----------------------------------------------------------------
+        function triggerAllOutAttack(headline, subline, customMsg) {
+            playSFX('attack');
+            const overlay = document.getElementById('all-out-overlay');
+            document.getElementById('aoa-headline').textContent = headline || 'ALL-OUT ATTACK!';
+            document.getElementById('aoa-subline').textContent = subline || 'SOLID, SINERGI, BERPRESTASI!';
+            document.getElementById('aoa-message').textContent = customMsg || 'Seluruh personel Area Jakarta Timur 1 siap menaklukkan Cikole Jayagiri Resort!';
+            
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeAllOutAttack() {
+            playSFX('slash');
+            const overlay = document.getElementById('all-out-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Inisialisasi saat halaman siap
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('button').forEach(el => {
+                el.addEventListener('mouseenter', () => playSFX('hover'));
+            });
+            selectScheduleSlot(0, true);
+            renderAllMapPins();
+            selectResortPoint('west', 16, true);
+            loadSavedCustomMaps();
+            updateCardPreview();
+            fetchParticipantsFromAppsScript(false);
+        });
+    </script>
+</body>
+</html>
