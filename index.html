@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        /* Variabel Tema Dinamis (Default: PHANTOM RED) */
+        /* Variabel Tema: PHANTOM RED */
         :root {
             --bg-primary: #0D0D0D;
             --bg-secondary: #1A1A1A;
@@ -30,21 +30,6 @@
             --border-color: #0D0D0D;
             --halftone-color: rgba(230, 0, 18, 0.22);
             --shadow-color: #E60012;
-        }
-
-        /* Tema Kedua: KAOS CIKOLE (Sesuai Desain Kaos Gathering Khaki/Tan #9E7B4F & Hitam #111111) */
-        [data-theme="cikole"] {
-            --bg-primary: #9E7B4F;
-            --bg-secondary: #83633C;
-            --accent-main: #111111;
-            --accent-secondary: #F4ECD8;
-            --text-primary: #111111;
-            --text-inverse: #F4ECD8;
-            --card-bg: #F4ECD8;
-            --card-text: #111111;
-            --border-color: #111111;
-            --halftone-color: rgba(17, 17, 17, 0.14);
-            --shadow-color: #111111;
         }
 
         * {
@@ -174,6 +159,82 @@
             animation: dashFlow 1.2s linear infinite;
         }
 
+        /* Persona 5 Dress Code Equip Menu Styles */
+        .p5-equip-stage {
+            position: relative;
+            background: #E60012;
+            overflow: hidden;
+        }
+        .p5-comic-newspaper {
+            background-color: #F4F4F5;
+            background-image:
+                radial-gradient(#0D0D0D 1.35px, transparent 1.35px),
+                repeating-linear-gradient(-28deg, rgba(13,13,13,0.06) 0px, rgba(13,13,13,0.06) 6px, transparent 6px, transparent 14px);
+            background-size: 10px 10px, 100% 100%;
+        }
+        @media (min-width: 768px) {
+            .p5-black-wedge {
+                clip-path: polygon(16% 0%, 100% 0%, 82% 100%, 0% 100%);
+            }
+            .p5-silver-wedge {
+                clip-path: polygon(14% 0%, 72% 0%, 96% 42%, 52% 100%, 0% 100%);
+            }
+        }
+        .p5-session-item {
+            position: relative;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+        }
+        .p5-session-item:hover {
+            transform: translateX(4px) scale(1.04);
+        }
+        .p5-shard-cyan {
+            clip-path: polygon(8% 12%, 88% 0%, 100% 82%, 14% 96%);
+        }
+        .p5-shard-red {
+            clip-path: polygon(0% 34%, 94% 18%, 84% 100%, 12% 76%);
+        }
+        .p5-equip-slot {
+            border: 3.5px solid #0D0D0D;
+            box-shadow: 7px 7px 0px #0D0D0D;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .p5-equip-slot:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+        }
+
+        /* Persona 5 Confidant / Doorprize Menu Styles (Reference: Image 1) */
+        .p5-confidant-stage {
+            position: relative;
+            background: radial-gradient(circle at 72% 38%, #FF1E32 0%, #E60012 48%, #99000D 100%);
+            overflow: hidden;
+        }
+        @media (min-width: 1024px) {
+            .p5-confidant-left-panel {
+                clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 0% 100%);
+            }
+            .p5-confidant-slash-border {
+                clip-path: polygon(98.5% 0%, 100% 0%, 85% 100%, 83.2% 100%);
+            }
+        }
+        .p5-confidant-row {
+            position: relative;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .p5-confidant-row:hover {
+            transform: translateX(6px);
+        }
+        .p5-confidant-cyan-burst {
+            clip-path: polygon(0% 8%, 94% 0%, 100% 88%, 10% 100%);
+        }
+        .p5-rank-stroke {
+            text-shadow:
+                -2px -2px 0 #0D0D0D,
+                 2px -2px 0 #0D0D0D,
+                -2px  2px 0 #0D0D0D,
+                 2px  2px 0 #0D0D0D,
+                 4px  4px 0 #0D0D0D;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -274,12 +335,6 @@
                     <span>STATUS: <span class="text-[#FFD100]">SIAP BERANGKAT</span></span>
                 </div>
 
-                <!-- Theme Switcher: PHANTOM RED vs KAOS CIKOLE -->
-                <button id="btn-theme-toggle" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-1.5 bg-[#0D0D0D] text-white border-2 border-[#FFD100] font-hud font-bold text-[11px] sm:text-xs flex items-center gap-1.5 hover:bg-[#FFD100] hover:text-[#0D0D0D] transition-all cursor-pointer shadow-[3px_3px_0px_#0D0D0D]">
-                    <i class="fa-solid fa-shirt"></i>
-                    <span id="theme-label">TEMA: PHANTOM RED</span>
-                </button>
-
                 <!-- SFX ON/OFF Toggle -->
                 <button id="btn-sfx-toggle" onclick="toggleSFX()" class="px-2.5 sm:px-3 py-1.5 bg-[#E60012] text-white border-2 border-[#0D0D0D] font-hud font-bold text-[11px] sm:text-xs flex items-center gap-1.5 hover:brightness-110 transition-all cursor-pointer shadow-[3px_3px_0px_#0D0D0D]">
                     <i id="sfx-icon" class="fa-solid fa-volume-high"></i>
@@ -309,7 +364,7 @@
                 <div class="h-1 flex-grow bg-[#0D0D0D]"></div>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
                 <!-- Tab 1: BRIEFING -->
                 <button onclick="switchTab('briefing')" id="nav-briefing" class="cmd-btn active bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
                     <div>
@@ -344,6 +399,24 @@
                         <span class="font-anton text-xl sm:text-2xl tracking-wide">PARTY ID</span>
                     </div>
                     <i class="fa-solid fa-id-card-clip text-lg sm:text-2xl opacity-80"></i>
+                </button>
+
+                <!-- Tab 5: DRESS CODE (PERSONA 5 EQUIP STYLE) -->
+                <button onclick="switchTab('dresscode')" id="nav-dresscode" class="cmd-btn bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">05 // OUTFIT GEAR</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">DRESS CODE</span>
+                    </div>
+                    <i class="fa-solid fa-shirt text-lg sm:text-2xl opacity-80"></i>
+                </button>
+
+                <!-- Tab 6: DOORPRIZE (PERSONA 5 CONFIDANT STYLE) -->
+                <button onclick="switchTab('doorprize')" id="nav-doorprize" class="cmd-btn bg-[#0D0D0D] text-white border-3 border-[#0D0D0D] p-3 sm:p-4 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="block font-hud text-[10px] opacity-75 uppercase">06 // GRANDPRIZE</span>
+                        <span class="font-anton text-xl sm:text-2xl tracking-wide">DOORPRIZE</span>
+                    </div>
+                    <i class="fa-solid fa-gift text-lg sm:text-2xl opacity-80"></i>
                 </button>
             </div>
         </nav>
@@ -461,8 +534,12 @@
                                 <span class="font-bold text-sm sm:text-base text-white">Kantor Cabang Jatinegara</span>
                             </div>
                             <div class="bg-[#1A1A1A] border-l-4 border-[#E60012] p-3">
-                                <span class="block font-hud text-[11px] text-gray-400 uppercase">DRESS CODE</span>
-                                <span class="font-bold text-sm sm:text-base text-[#FFD100]">Kaos Gathering RAH 2</span>
+                                <span class="block font-hud text-[11px] text-gray-400 uppercase mb-1">DRESS CODE</span>
+                                <div class="space-y-0.5 text-xs sm:text-sm font-bold leading-snug">
+                                    <div><span class="text-gray-300">Day 1 :</span> <span class="text-[#FFD100]">Kaos Gathering RAH 2</span></div>
+                                    <div><span class="text-gray-300">Gala Dinner :</span> <span class="text-white">Black or White</span></div>
+                                    <div><span class="text-gray-300">Day 2 :</span> <span class="text-[#FFD100]">Bebas</span></div>
+                                </div>
                             </div>
                             <div class="bg-[#1A1A1A] border-l-4 border-[#E60012] p-3">
                                 <span class="block font-hud text-[11px] text-gray-400 uppercase">ARMADA KONVOI</span>
@@ -1159,15 +1236,54 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- KETERANGAN SENSOR KOLOM ROOM (STYLE PERSONA 5) -->
+                    <div id="room-schedule-intel-box" class="mt-5 bg-[#141414] border-2 border-[#E60012] border-l-8 p-4 relative overflow-hidden">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span id="room-intel-badge" class="bg-[#E60012] text-white font-hud font-extrabold text-[10px] px-2 py-0.5 uppercase tracking-wider">
+                                <i class="fa-solid fa-lock mr-1"></i> CLASSIFIED INTEL // ROOM LOCK
+                            </span>
+                            <span id="room-intel-short-timer" class="font-hud font-bold text-[11px] text-[#FFD100]">
+                                MEMUAT...
+                            </span>
+                        </div>
+                        <h3 id="room-intel-title" class="font-anton text-lg sm:text-xl tracking-wide text-[#FFD100] uppercase">
+                            KOLOM ROOM DISENSOR SEMENTARA
+                        </h3>
+                        <p id="room-intel-desc" class="text-xs text-gray-200 leading-relaxed mt-1">
+                            Nomor kamar / cottage pada Party ID Card akan otomatis muncul pada <strong class="text-[#FFD100]">Hari Sabtu, 12/12/2026 pukul 09.00 WIB</strong>.
+                        </p>
+                        <div id="room-intel-countdown-bar" class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between font-hud text-[11px]">
+                            <span class="text-gray-400 uppercase">WAKTU RILIS ROOM:</span>
+                            <span id="room-intel-countdown" class="text-[#00E5FF] font-extrabold tracking-wider">
+                                SABTU, 12/12/2026 • 09.00 WIB
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- KOLOM KANAN (7 Kolom): INTERACTIVE CR80 PARTY ID CARD + DOWNLOAD JPG -->
                 <div class="lg:col-span-7 flex flex-col items-center">
-                    <div class="w-full max-w-[400px] bg-[#0D0D0D] text-white px-4 py-2 border-2 border-[#0D0D0D] flex items-center justify-between mb-3 clip-slash">
+                    <div class="w-full max-w-[400px] bg-[#0D0D0D] text-white px-4 py-2 border-2 border-[#0D0D0D] flex items-center justify-between mb-2 clip-slash">
                         <span class="font-hud font-bold text-xs text-[#FFD100]">
                             <i class="fa-solid fa-id-card mr-1"></i> CR80 ID CARD (638 × 1012 PX)
                         </span>
                         <span class="font-hud text-[11px] text-gray-300">KLIK FOTO / PANGGILAN</span>
+                    </div>
+
+                    <!-- Banner Keterangan Jadwal Buka Kolom Room di Atas ID Card -->
+                    <div id="room-card-status-strip" class="w-full max-w-[400px] bg-[#E60012] text-white px-3.5 py-2 border-2 border-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] mb-3 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="bg-[#0D0D0D] text-[#FFD100] font-hud font-extrabold text-[10px] px-1.5 py-0.5 shrink-0">
+                                <i id="room-strip-icon" class="fa-solid fa-user-secret"></i> ROOM
+                            </span>
+                            <span id="room-strip-text" class="font-hud font-bold text-[11px] leading-tight truncate">
+                                MUNCUL SABTU, 12/12/2026 • 09.00 WIB
+                            </span>
+                        </div>
+                        <span id="room-strip-badge" class="bg-[#FFD100] text-[#0D0D0D] font-hud font-extrabold text-[10px] px-2 py-0.5 shrink-0 uppercase">
+                            CLASSIFIED
+                        </span>
                     </div>
 
                     <!-- Stage ID Card dengan Rasio Pas CR80 (638 : 1012) -->
@@ -1217,6 +1333,298 @@
                     <p class="font-hud text-[11px] font-bold mt-2 opacity-80 text-center" style="color: var(--text-primary);">
                         Format: JPEG (.JPG) • Ukuran Standar ID Card CR80 (638 × 1012 px)
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 5: DRESS CODE (PERSONA 5 EQUIP MENU STYLE)
+             ================================================================= -->
+        <section id="view-dresscode" class="view-section hidden">
+            <div class="p5-equip-stage border-4 border-[#0D0D0D] shadow-[12px_12px_0px_#0D0D0D] min-h-[540px] flex flex-col justify-between relative">
+                
+                <!-- Background Right Crimson Geometric X / V Motifs (Persona 5 Equip Aesthetic) -->
+                <svg class="absolute right-0 top-0 h-full w-1/2 pointer-events-none opacity-45" viewBox="0 0 400 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#FF4D5E" stroke-width="14" stroke-linecap="square">
+                        <path d="M295 35 L335 75 M335 35 L295 75"/>
+                        <path d="M350 95 L390 135 M390 95 L350 135"/>
+                        <path d="M275 155 L315 195 M315 155 L275 195"/>
+                        <path d="M340 220 L380 260 M380 220 L340 260"/>
+                        <path d="M290 290 L330 330 M330 290 L290 330"/>
+                        <path d="M355 360 L395 400 M395 360 L355 400"/>
+                    </g>
+                    <!-- Silhouette Glove / Phantom Arm pointing right (bottom right like Image 2) -->
+                    <path d="M95 560 L155 430 L215 395 L365 445 L395 470 L385 495 L255 475 L235 510 L215 560 Z" fill="#0D0D0D"/>
+                </svg>
+
+                <!-- Center-Right Light Silver/Gray Diagonal Panel (like Image 2) -->
+                <div class="hidden md:block absolute inset-y-0 left-[34%] right-[12%] bg-[#D4D4D8] p5-silver-wedge pointer-events-none z-0"></div>
+
+                <!-- Main 12-Col Grid Inside Persona 5 Equip Stage -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 flex-grow items-stretch">
+                    
+                    <!-- KOLOM 1 (4 Col): Left Comic Newspaper + Phantom Thief Silhouette + COMMAND -->
+                    <div class="md:col-span-4 p5-comic-newspaper border-b-4 md:border-b-0 md:border-r-4 border-[#0D0D0D] relative flex flex-col justify-between p-4 sm:p-5 overflow-hidden min-h-[220px] md:min-h-[540px]">
+                        <!-- Decorative Comic Newspaper Clippings (Top Left like Image 2) -->
+                        <div class="relative z-10 space-y-2 pointer-events-none">
+                            <div class="inline-block bg-white border-2 border-[#0D0D0D] px-2.5 py-0.5 transform -rotate-6 shadow-[3px_3px_0px_#0D0D0D]">
+                                <span class="font-anton text-xs sm:text-sm text-[#0D0D0D] tracking-wider">THE PHANTOM RAH 2</span>
+                            </div>
+                            <div class="block">
+                                <span class="inline-block bg-[#0D0D0D] text-white font-anton text-sm sm:text-base px-3 py-0.5 transform rotate-3 border-2 border-white">
+                                    DRESS ★ CODE
+                                </span>
+                            </div>
+                            <div class="inline-block bg-white border-2 border-[#0D0D0D] px-2 py-0.5 transform -rotate-3">
+                                <span class="font-hud font-extrabold text-[10px] text-[#0D0D0D] uppercase">SELECT A SESSION</span>
+                            </div>
+                        </div>
+
+                        <!-- Stylized Phantom Thief Silhouette SVG (Joker Side-Profile Inspired) -->
+                        <svg class="absolute bottom-8 left-1/2 -translate-x-1/2 w-[230px] sm:w-[270px] md:w-[300px] h-auto pointer-events-none select-none" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Jagged White Outline Aura -->
+                            <path d="M55 420 L78 245 L62 195 L88 155 L72 115 L105 72 L145 48 L195 55 L228 88 L235 135 L215 175 L238 205 L215 265 L235 420 Z" fill="#FFFFFF"/>
+                            <!-- Black Coat & Hair Silhouette -->
+                            <path d="M64 420 L86 248 L72 198 L98 158 L82 118 L112 78 L148 56 L192 64 L220 92 L226 135 L206 172 L226 202 L205 265 L224 420 Z" fill="#0D0D0D"/>
+                            <!-- Halftone Hair Highlight Dots -->
+                            <g fill="#FFFFFF" opacity="0.85">
+                                <circle cx="145" cy="84" r="3.5"/><circle cx="158" cy="80" r="4"/><circle cx="172" cy="84" r="3.5"/>
+                                <circle cx="138" cy="96" r="4"/><circle cx="152" cy="94" r="4.5"/><circle cx="166" cy="96" r="4"/><circle cx="180" cy="98" r="3.5"/>
+                                <circle cx="144" cy="108" r="3.5"/><circle cx="158" cy="108" r="4"/><circle cx="172" cy="110" r="3.5"/>
+                            </g>
+                            <!-- Stylized Anime Eye & Mask Edge -->
+                            <polygon points="184,126 212,120 206,136 186,135" fill="#FFFFFF"/>
+                            <circle cx="201" cy="128" r="4.5" fill="#0D0D0D"/>
+                            <!-- High Coat Collar -->
+                            <polygon points="118,185 218,172 228,215 112,232" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="3"/>
+                        </svg>
+
+                        <!-- Bottom Left Persona COMMAND Logo & Prompt Subtitle -->
+                        <div class="relative z-20 mt-auto pt-24">
+                            <div class="inline-block transform -rotate-6">
+                                <span class="font-anton text-4xl sm:text-5xl text-[#0D0D0D] tracking-tight drop-shadow-[3px_3px_0px_#FFFFFF]" style="-webkit-text-stroke: 1.5px #FFFFFF;">
+                                    COMMAND
+                                </span>
+                            </div>
+                            <div class="mt-1 bg-[#0D0D0D] text-white border-2 border-white px-3 py-1.5 shadow-[4px_4px_0px_#E60012] max-w-[260px]">
+                                <p id="dc-command-prompt" class="font-hud font-bold text-[11px] sm:text-xs leading-snug">
+                                    Pilih sesi kegiatan untuk cek ketentuan outfit!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM 2 (3 Col): Center-Left Diagonal Black Wedge (DAY 1, GALA DINNER, TREKKING, DAY 2) -->
+                    <div class="md:col-span-3 bg-[#0D0D0D] p5-black-wedge relative z-20 flex flex-col justify-center py-6 px-4 sm:px-6 md:px-7 border-b-4 md:border-b-0 border-[#0D0D0D]">
+                        <div class="md:hidden font-hud text-[10px] text-[#00F0FF] font-bold uppercase tracking-widest mb-2 text-center">
+                            ▼ PILIH SESI KEGIATAN ▼
+                        </div>
+
+                        <div id="dc-session-list" class="grid grid-cols-2 md:grid-cols-1 gap-2.5 md:gap-4 my-auto">
+                            <!-- Di-render interaktif oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- KOLOM 3 (5 Col): Right Stacked Persona 5 Equipment / Outfit Cards -->
+                    <div class="md:col-span-5 relative z-20 p-5 sm:p-7 md:p-8 flex flex-col justify-center">
+                        <!-- Session Header Tag -->
+                        <div class="mb-4 flex items-center justify-between gap-2">
+                            <span id="dc-active-session-badge" class="bg-[#0D0D0D] text-[#00F0FF] border-2 border-white font-hud font-extrabold text-xs px-3 py-1 uppercase tracking-wider transform -rotate-1 shadow-[4px_4px_0px_#0D0D0D]">
+                                SESSION // DAY 1
+                            </span>
+                            <span class="bg-[#FFD100] text-[#0D0D0D] border-2 border-[#0D0D0D] font-hud font-extrabold text-[10px] px-2.5 py-0.5 uppercase">
+                                RAH 2 GEAR
+                            </span>
+                        </div>
+
+                        <!-- Stacked White/Black Equipment Slots (Exact Persona 5 Equip Card Look) -->
+                        <div id="dc-equipment-stack" class="space-y-4 sm:space-y-5">
+                            <!-- Di-render dinamis oleh JS -->
+                        </div>
+
+                        <!-- Tactical Note Box -->
+                        <div class="mt-6 bg-[#0D0D0D]/95 text-white border-3 border-white p-3.5 transform rotate-[0.6deg] shadow-[6px_6px_0px_#0D0D0D]">
+                            <div class="flex items-center gap-2 text-[#FFD100] font-hud font-bold text-[11px] uppercase mb-1">
+                                <i class="fa-solid fa-star text-[#E60012]"></i>
+                                <span>CATATAN PERLENGKAPAN SESI</span>
+                            </div>
+                            <p id="dc-session-note" class="font-hud text-xs text-gray-200 leading-relaxed">
+                                Gunakan Kaos Gathering RAH 2 dipadukan dengan celana jeans bebas yang nyaman untuk perjalanan bus & fun games outdoor.
+                            </p>
+                        </div>
+
+                        <!-- Bottom Right Persona 5 Button Prompts (like Image 2's Back / Confirm) -->
+                        <div class="mt-5 flex items-center justify-end gap-3 font-hud font-extrabold text-xs">
+                            <button type="button" onclick="stepDressCodeSession(-1)" class="bg-[#0D0D0D] hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] px-3 py-1.5 border-2 border-white flex items-center gap-1.5 cursor-pointer transition-colors">
+                                <span class="w-4 h-4 rounded-full bg-[#E60012] text-white text-[10px] flex items-center justify-center">▲</span>
+                                <span>PREV</span>
+                            </button>
+                            <button type="button" onclick="stepDressCodeSession(1)" class="bg-[#0D0D0D] hover:bg-[#00F0FF] text-white hover:text-[#0D0D0D] px-3 py-1.5 border-2 border-white flex items-center gap-1.5 cursor-pointer transition-colors">
+                                <span class="w-4 h-4 rounded-full bg-[#00F0FF] text-[#0D0D0D] text-[10px] flex items-center justify-center">▼</span>
+                                <span>NEXT SESI</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 6: DOORPRIZE (PERSONA 5 CONFIDANT MENU STYLE)
+             ================================================================= -->
+        <section id="view-doorprize" class="view-section hidden">
+            <div class="p5-confidant-stage border-4 border-[#0D0D0D] shadow-[12px_12px_0px_#0D0D0D] min-h-[620px] relative">
+                
+                <!-- Right Crimson Background Geometric X & V Motifs (Persona 5 Confidant Screen) -->
+                <svg class="absolute right-0 top-0 h-full w-3/5 pointer-events-none opacity-45" viewBox="0 0 500 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#FF5A6B" stroke-width="16" stroke-linecap="square">
+                        <path d="M370 30 L415 75 M415 30 L370 75"/>
+                        <path d="M435 110 L480 155 M480 110 L435 155"/>
+                        <path d="M350 185 L395 230 M395 185 L350 230"/>
+                        <path d="M425 265 L470 310 M470 265 L425 310"/>
+                        <path d="M365 345 L410 390 M410 345 L365 390"/>
+                        <path d="M430 425 L475 470 M475 425 L430 470"/>
+                    </g>
+                    <!-- Subtle Bokeh Squares (like Persona 5 Velvet/Confidant Red Room) -->
+                    <g fill="#FF808C" opacity="0.22">
+                        <rect x="250" y="65" width="38" height="38" transform="rotate(14 250 65)"/>
+                        <rect x="305" y="120" width="28" height="28" transform="rotate(-12 305 120)"/>
+                        <rect x="220" y="155" width="44" height="44" transform="rotate(8 220 155)"/>
+                    </g>
+                </svg>
+
+                <!-- Diagonal Jagged Silver/White Divider Line (between Black Left List & Red Right Stage) -->
+                <div class="hidden lg:block absolute inset-y-0 left-0 w-[52%] bg-[#E4E4E7] p5-confidant-slash-border pointer-events-none z-10"></div>
+
+                <!-- Main Grid: Left Black Confidant Prize List (6 Col) + Right Joker Silhouette & Command HUD (6 Col) -->
+                <div class="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[620px]">
+                    
+                    <!-- KOLOM KIRI (6 Col): Black Panel dengan Daftar 10 Hadiah Bergaya Confidant Persona 5 -->
+                    <div class="lg:col-span-6 bg-[#0D0D0D] p5-confidant-left-panel p-4 sm:p-6 lg:pr-16 flex flex-col justify-between border-b-4 lg:border-b-0 border-white">
+                        <!-- Top Header Strip -->
+                        <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b-2 border-white/20">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-[#FFD100] text-[#0D0D0D] font-anton text-xs sm:text-sm px-2.5 py-0.5 transform -rotate-2">
+                                    ★ 10 KATEGORI HADIAH
+                                </span>
+                                <span class="font-hud text-[11px] text-gray-300 font-bold">
+                                    TOTAL 62 UNIT
+                                </span>
+                            </div>
+                            <span class="font-hud text-[10px] text-[#00F0FF] font-bold uppercase hidden sm:inline">
+                                KLIK ITEM UNTUK DETAIL
+                            </span>
+                        </div>
+
+                        <!-- Stacked Confidant List (1 - 10) -->
+                        <div id="dp-confidant-list" class="space-y-2.5 my-auto max-h-[500px] overflow-y-auto pr-1.5">
+                            <!-- Di-render dinamis oleh JS sesuai list terlampir -->
+                        </div>
+
+                        <!-- Bottom Quick Filter (Semua / Grandprize Only) -->
+                        <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between gap-2 font-hud text-[11px]">
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setDoorprizeFilter('ALL')" id="dp-filter-ALL" class="px-2.5 py-1 bg-[#FFD100] text-[#0D0D0D] font-extrabold border border-white cursor-pointer">
+                                    SEMUA (10)
+                                </button>
+                                <button type="button" onclick="setDoorprizeFilter('GRANDPRIZE')" id="dp-filter-GRANDPRIZE" class="px-2.5 py-1 bg-[#1A1A1A] text-[#FFD100] font-bold border border-[#FFD100]/50 hover:border-[#FFD100] cursor-pointer">
+                                    ★ GRANDPRIZE (1 & 2)
+                                </button>
+                            </div>
+                            <span class="text-gray-400 text-[10px]">GALA DINNER CIKOLE</span>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN (6 Col): Active Prize Card + Joker Looking-Back Silhouette + COMMAND + Menu: DOORPRIZE -->
+                    <div class="lg:col-span-6 relative flex flex-col justify-between p-5 sm:p-7 overflow-hidden min-h-[460px]">
+                        
+                        <!-- Active Prize Detail Card (Upper Area, cleanly framed) -->
+                        <div id="dp-detail-card" class="relative z-30 bg-[#0D0D0D]/95 text-white border-4 border-white p-4 sm:p-5 shadow-[8px_8px_0px_#0D0D0D] transform -rotate-[0.8deg]">
+                            <!-- Di-render dinamis oleh JS -->
+                        </div>
+
+                        <!-- Center-Right Joker Looking-Back Silhouette SVG (Exact Persona 5 Confidant Screen Pose) -->
+                        <svg class="absolute bottom-6 right-0 sm:right-2 w-[310px] sm:w-[370px] h-auto pointer-events-none select-none z-10" viewBox="0 0 420 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Thick Jagged White Aura Outline (like Image 1) -->
+                            <path d="M 15 245 L 95 165 L 155 175 L 205 145 L 255 152 L 265 115 L 252 78 L 285 38 L 325 18 L 375 32 L 405 72 L 402 125 L 382 162 L 368 188 L 395 225 L 342 222 L 322 295 L 295 430 L 65 430 L 95 295 L 22 272 Z" fill="#FFFFFF"/>
+                            
+                            <!-- Flowing Black Coat & Left Sleeve Extending Leftward -->
+                            <path d="M 28 246 L 102 174 L 160 184 L 212 154 L 264 162 L 358 188 L 382 216 L 332 214 L 312 295 L 284 430 L 78 430 L 108 288 L 34 265 Z" fill="#0D0D0D"/>
+
+                            <!-- Messy Hair Silhouette -->
+                            <path d="M 272 135 L 260 88 L 282 54 L 276 42 L 306 36 L 324 22 L 334 36 L 368 38 L 394 68 L 396 108 L 382 138 L 364 168 L 315 162 L 282 148 Z" fill="#0D0D0D"/>
+
+                            <!-- Halftone White Dots Cluster on Right Side of Hair (Iconic Persona 5 Look) -->
+                            <g fill="#FFFFFF" opacity="0.9">
+                                <circle cx="332" cy="64" r="3.5"/><circle cx="346" cy="60" r="4"/><circle cx="360" cy="64" r="4"/><circle cx="374" cy="68" r="3"/>
+                                <circle cx="326" cy="76" r="4"/><circle cx="340" cy="74" r="4.5"/><circle cx="354" cy="76" r="4.5"/><circle cx="368" cy="78" r="4"/><circle cx="380" cy="82" r="3"/>
+                                <circle cx="334" cy="88" r="4"/><circle cx="348" cy="88" r="4.5"/><circle cx="362" cy="90" r="4"/><circle cx="375" cy="94" r="3.5"/>
+                                <circle cx="342" cy="100" r="3.5"/><circle cx="356" cy="102" r="4"/><circle cx="368" cy="104" r="3.5"/>
+                            </g>
+
+                            <!-- Face Profile Looking Left & Downward -->
+                            <path d="M 294 102 L 352 104 L 364 134 L 342 164 L 312 160 L 296 138 L 288 122 Z" fill="#FFFFFF"/>
+                            <!-- Hair Bangs & Sharp Anime Eyes -->
+                            <polygon points="292,102 318,124 328,104 342,126 355,104 345,94 302,94" fill="#0D0D0D"/>
+                            <!-- Left & Right Sharp Eyes -->
+                            <polygon points="298,118 316,121 312,128 299,126" fill="#0D0D0D"/>
+                            <circle cx="306" cy="123" r="2" fill="#FFFFFF"/>
+                            <polygon points="328,121 348,118 345,127 330,128" fill="#0D0D0D"/>
+                            <circle cx="337" cy="123" r="2" fill="#FFFFFF"/>
+                            <!-- Nose & Smirk -->
+                            <polyline points="315,134 311,141 316,143" stroke="#0D0D0D" stroke-width="2.2" fill="none"/>
+                            <path d="M 314 151 Q 324 154 333 149" stroke="#0D0D0D" stroke-width="2.2" fill="none"/>
+                            <!-- High Coat Collar -->
+                            <polygon points="256,146 352,164 366,192 262,178" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </svg>
+
+                        <!-- Bottom Right Persona 5 COMMAND + Menu: DOORPRIZE + Comic Newspaper Clippings -->
+                        <div class="relative z-30 mt-auto pt-28 flex flex-col items-end">
+                            <!-- Tilted Huge COMMAND Typography (matching Image 1) -->
+                            <div class="transform -rotate-12 mr-4 sm:mr-10 -mb-2 pointer-events-none">
+                                <span class="font-anton text-4xl sm:text-6xl text-[#0D0D0D] tracking-tight drop-shadow-[4px_4px_0px_#FFFFFF]" style="-webkit-text-stroke: 2px #FFFFFF;">
+                                    COMMAND
+                                </span>
+                            </div>
+
+                            <!-- Dialogue Subtitle + Black Slanted Menu Box -->
+                            <div class="w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
+                                <div class="bg-[#0D0D0D] text-white border-2 border-white px-3 py-1.5 shadow-[4px_4px_0px_#0D0D0D]">
+                                    <p class="font-hud font-bold text-[11px] sm:text-xs">
+                                        Hadiah mana yang ingin kamu menangkan?
+                                    </p>
+                                </div>
+
+                                <div class="bg-[#0D0D0D] text-white border-3 border-white px-4 py-2 transform -rotate-6 shadow-[6px_6px_0px_#0D0D0D] self-end">
+                                    <span class="block font-anton text-xl sm:text-2xl tracking-wider leading-none text-white">
+                                        Menu: <span class="text-[#FFD100]">DOORPRIZE</span>
+                                    </span>
+                                    <span class="block font-hud text-[9px] text-gray-300 uppercase tracking-widest mt-0.5">
+                                        SELECT A REWARD • RAH 2 TEAM
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Bar: Comic Newspaper Tag + Prev/Next Controls -->
+                            <div class="w-full mt-4 flex flex-wrap items-center justify-between gap-2">
+                                <div class="bg-white text-[#0D0D0D] border-2 border-[#0D0D0D] px-2.5 py-0.5 transform -rotate-2 shadow-[3px_3px_0px_#0D0D0D]">
+                                    <span class="font-anton text-xs tracking-wider">THE PHANTOMS // CIKOLE 2026</span>
+                                </div>
+
+                                <div class="flex items-center gap-2 font-hud font-extrabold text-xs">
+                                    <button type="button" onclick="stepDoorprizeItem(-1)" class="bg-[#0D0D0D] hover:bg-[#FFD100] text-white hover:text-[#0D0D0D] px-3 py-1.5 border-2 border-white flex items-center gap-1.5 cursor-pointer transition-colors">
+                                        <span class="w-4 h-4 rounded-full bg-[#E60012] text-white text-[10px] flex items-center justify-center">▲</span>
+                                        <span>PREV</span>
+                                    </button>
+                                    <button type="button" onclick="stepDoorprizeItem(1)" class="bg-[#0D0D0D] hover:bg-[#00F0FF] text-white hover:text-[#0D0D0D] px-3 py-1.5 border-2 border-white flex items-center gap-1.5 cursor-pointer transition-colors">
+                                        <span class="w-4 h-4 rounded-full bg-[#00F0FF] text-[#0D0D0D] text-[10px] flex items-center justify-center">▼</span>
+                                        <span>NEXT</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </section>
@@ -2102,7 +2510,7 @@
         }
 
         // -----------------------------------------------------------------
-        // 4. SPLASH SCREEN, THEME SWITCHER & TAB NAVIGATION
+        // 4. SPLASH SCREEN & TAB NAVIGATION
         // -----------------------------------------------------------------
         function enterMission() {
             initAudio();
@@ -2113,25 +2521,6 @@
             setTimeout(() => {
                 splash.style.display = 'none';
             }, 400);
-        }
-
-        let currentTheme = 'phantom';
-        function toggleTheme() {
-            playSFX('slash');
-            const root = document.documentElement;
-            const label = document.getElementById('theme-label');
-
-            if (currentTheme === 'phantom') {
-                currentTheme = 'cikole';
-                root.setAttribute('data-theme', 'cikole');
-                label.textContent = 'TEMA: KAOS CIKOLE';
-                showToast('Tema diubah ke KAOS CIKOLE (Khaki #9E7B4F & Hitam)');
-            } else {
-                currentTheme = 'phantom';
-                root.removeAttribute('data-theme');
-                label.textContent = 'TEMA: PHANTOM RED';
-                showToast('Tema diubah ke PHANTOM RED (Persona 5 Style)');
-            }
         }
 
         function switchTab(tabId) {
@@ -2158,6 +2547,12 @@
             if (tabId === 'rsvp') {
                 updateCardPreview();
             }
+            if (tabId === 'dresscode') {
+                renderDressCodeMenu();
+            }
+            if (tabId === 'doorprize') {
+                renderDoorprizeMenu();
+            }
         }
 
         // 3D Parallax Hero Card
@@ -2183,6 +2578,111 @@
         // 5. PARTY ID: TARIK DATA DARI GOOGLE APPS SCRIPT & SEARCH BOX NAMA
         // -----------------------------------------------------------------
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdnp4pi6Y10_Emy0l7gs_0heUOG6QlaEDi1qu8WBETdKVAFS0dqgzAVCkJqB2Z0QB-lQ/exec';
+
+        // =================================================================
+        // SETTING JADWAL PEMBUKAAN KOLOM ROOM (WIB / UTC+7)
+        // Ubah tanggal & jam di bawah ini jika jadwal rilis berubah.
+        // Format ISO 8601: 'YYYY-MM-DDTHH:MM:SS+07:00'
+        // =================================================================
+        const ROOM_REVEAL_SCHEDULE = '2026-12-12T09:00:00+07:00'; // Sabtu, 12 Desember 2026 pukul 09.00 WIB
+        const ROOM_REVEAL_DISPLAY_TEXT = 'Hari Sabtu, 12/12/2026 pukul 09.00 WIB';
+
+        let lastRoomUnlockedState = null;
+
+        function isRoomUnlocked() {
+            const revealTime = new Date(ROOM_REVEAL_SCHEDULE).getTime();
+            if (isNaN(revealTime)) return true;
+            return Date.now() >= revealTime;
+        }
+
+        function updateRoomScheduleUI() {
+            const unlocked = isRoomUnlocked();
+            const revealTime = new Date(ROOM_REVEAL_SCHEDULE).getTime();
+            const diff = Math.max(0, revealTime - Date.now());
+
+            const intelBox = document.getElementById('room-schedule-intel-box');
+            const intelBadge = document.getElementById('room-intel-badge');
+            const intelShortTimer = document.getElementById('room-intel-short-timer');
+            const intelTitle = document.getElementById('room-intel-title');
+            const intelDesc = document.getElementById('room-intel-desc');
+            const intelCountdown = document.getElementById('room-intel-countdown');
+
+            const strip = document.getElementById('room-card-status-strip');
+            const stripIcon = document.getElementById('room-strip-icon');
+            const stripText = document.getElementById('room-strip-text');
+            const stripBadge = document.getElementById('room-strip-badge');
+
+            if (unlocked) {
+                if (intelBox) {
+                    intelBox.classList.remove('border-[#E60012]');
+                    intelBox.classList.add('border-[#00FF66]');
+                }
+                if (intelBadge) {
+                    intelBadge.className = 'bg-[#00FF66] text-[#0D0D0D] font-hud font-extrabold text-[10px] px-2 py-0.5 uppercase tracking-wider';
+                    intelBadge.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i> INTEL UNLOCKED // ROOM AKTIF';
+                }
+                if (intelShortTimer) {
+                    intelShortTimer.className = 'font-hud font-bold text-[11px] text-[#00FF66]';
+                    intelShortTimer.textContent = 'TERBUKA';
+                }
+                if (intelTitle) {
+                    intelTitle.className = 'font-anton text-lg sm:text-xl tracking-wide text-[#00FF66] uppercase';
+                    intelTitle.textContent = 'KOLOM ROOM RESMI TERBUKA!';
+                }
+                if (intelDesc) {
+                    intelDesc.innerHTML = `Pembagian kamar / cottage sudah terbuka sejak <strong class="text-[#FFD100]">${ROOM_REVEAL_DISPLAY_TEXT}</strong>. Cek kotak <strong class="text-[#00E5FF]">ROOM</strong> pada ID Card Anda!`;
+                }
+                if (intelCountdown) {
+                    intelCountdown.className = 'text-[#00FF66] font-extrabold tracking-wider';
+                    intelCountdown.textContent = 'STATUS: UNLOCKED';
+                }
+
+                if (strip) {
+                    strip.className = 'w-full max-w-[400px] bg-[#0D0D0D] text-white px-3.5 py-2 border-2 border-[#00FF66] shadow-[4px_4px_0px_#0D0D0D] mb-3 flex items-center justify-between gap-2';
+                }
+                if (stripIcon) stripIcon.className = 'fa-solid fa-lock-open text-[#00FF66]';
+                if (stripText) stripText.textContent = 'ROOM SUDAH TERBUKA • CEK ID CARD';
+                if (stripBadge) {
+                    stripBadge.className = 'bg-[#00FF66] text-[#0D0D0D] font-hud font-extrabold text-[10px] px-2 py-0.5 shrink-0 uppercase';
+                    stripBadge.textContent = 'UNLOCKED';
+                }
+            } else {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                const pad = (n) => String(n).padStart(2, '0');
+                const shortCountdown = days > 0
+                    ? `H-${days} • ${pad(hours)}:${pad(mins)}:${pad(secs)}`
+                    : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+
+                if (intelShortTimer) {
+                    intelShortTimer.textContent = shortCountdown;
+                }
+                if (intelCountdown) {
+                    intelCountdown.textContent = days > 0
+                        ? `${days} HARI ${pad(hours)} JAM ${pad(mins)} MNT ${pad(secs)} DTK`
+                        : `${pad(hours)} JAM ${pad(mins)} MENIT ${pad(secs)} DETIK`;
+                }
+                if (stripText) {
+                    stripText.textContent = `MUNCUL SABTU, 12/12/2026 • 09.00 WIB`;
+                }
+                if (stripBadge) {
+                    stripBadge.textContent = shortCountdown;
+                }
+            }
+
+            // Jika status berubah dari terkunci -> terbuka saat jam 09.00 WIB tiba, otomatis buka sensor ID Card!
+            if (lastRoomUnlockedState !== null && lastRoomUnlockedState !== unlocked) {
+                updateCardPreview();
+                if (unlocked) {
+                    playSFX('confirm');
+                    showToast('INTEL UNLOCKED! Kolom ROOM kini telah muncul di ID Card!');
+                }
+            }
+            lastRoomUnlockedState = unlocked;
+        }
 
         let participantsData = [];
         let selectedParticipant = {
@@ -2735,10 +3235,66 @@
                 ctx.fillStyle = 'rgba(255,255,255,0.25)';
                 ctx.fillRect(bx + 14, boxY + 40, boxW - 28, 2);
 
-                // Nilai dari Spreadsheet (auto-fit agar muat nomor kamar/cottage/bus)
-                ctx.fillStyle = b.valCol;
-                fitTextOnCanvas(ctx, b.value, boxW - 18, 34, 15, '"Anton", sans-serif');
-                ctx.fillText(b.value, bx + boxW / 2, boxY + 94);
+                // Sensor khusus kolom ROOM sebelum Hari Sabtu, 12/12/2026 pukul 09.00 WIB
+                if (b.label === 'ROOM' && !isRoomUnlocked()) {
+                    const padX = 12;
+                    const barX = bx + padX;
+                    const barY = boxY + 48;
+                    const barW = boxW - padX * 2;
+                    const barH = 44;
+
+                    // Pola garis hazard kuning-hitam Persona 5 di belakang segel sensor
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(barX, barY, barW, barH);
+                    ctx.clip();
+
+                    ctx.fillStyle = '#1A1A1A';
+                    ctx.fillRect(barX, barY, barW, barH);
+
+                    ctx.fillStyle = '#FFD100';
+                    for (let sx = barX - barH; sx < barX + barW + barH; sx += 16) {
+                        ctx.beginPath();
+                        ctx.moveTo(sx, barY + barH);
+                        ctx.lineTo(sx + 8, barY + barH);
+                        ctx.lineTo(sx + 8 + barH, barY);
+                        ctx.lineTo(sx + barH, barY);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                    ctx.restore();
+
+                    ctx.strokeStyle = '#FFD100';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(barX, barY, barW, barH);
+
+                    // Stempel miring merah CLASSIFIED khas Persona 5
+                    ctx.save();
+                    ctx.translate(bx + boxW / 2, barY + barH / 2);
+                    ctx.rotate(-0.055);
+                    ctx.fillStyle = '#E60012';
+                    ctx.fillRect(-68, -14, 136, 28);
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-68, -14, 136, 28);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.textAlign = 'center';
+                    ctx.font = 'bold 18px "Anton", sans-serif';
+                    ctx.fillText('CLASSIFIED', 0, 7);
+                    ctx.restore();
+
+                    // Keterangan waktu rilis tepat di bawah segel sensor
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#FFD100';
+                    ctx.font = 'bold 11px "JetBrains Mono", monospace';
+                    ctx.fillText('BUKA 12/12 • 09.00', bx + boxW / 2, boxY + 112);
+                } else {
+                    // Nilai dari Spreadsheet (auto-fit agar muat nomor kamar/cottage/bus)
+                    ctx.fillStyle = b.valCol;
+                    fitTextOnCanvas(ctx, b.value, boxW - 18, 34, 15, '"Anton", sans-serif');
+                    ctx.fillText(b.value, bx + boxW / 2, boxY + 94);
+                }
             });
 
             // 9. Footer Bawah ID Card
@@ -2770,6 +3326,388 @@
             link.href = canvas.toDataURL('image/jpeg', 0.96);
             link.click();
             showToast('ID Card (.JPG 638×1012 px) berhasil diunduh!');
+        }
+
+        // -----------------------------------------------------------------
+        // 6B. DRESS CODE MENU (PERSONA 5 EQUIP STYLE)
+        // -----------------------------------------------------------------
+        const dressCodeSessions = [
+            {
+                id: 'day1',
+                label: 'DAY 1',
+                subtitle: 'Keberangkatan & Fun Games',
+                prompt: 'Ketentuan outfit untuk keberangkatan Day 1 & Fun Games!',
+                note: 'Gunakan Atasan Kaos Gathering RAH 2 dipadukan Bawahan Jeans Bebas yang nyaman untuk aktivitas lapangan di Cikole.',
+                items: [
+                    { slot: 'ATASAN', value: 'Kaos Gathering RAH 2', tilt: '-1.5deg', offset: 'md:ml-0' },
+                    { slot: 'BAWAHAN', value: 'Jeans Bebas', tilt: '1.2deg', offset: 'md:ml-5' }
+                ]
+            },
+            {
+                id: 'galadinner',
+                label: 'GALA DINNER',
+                subtitle: 'Malam Keakraban & Doorprize',
+                prompt: 'Tampil kompak bernuansa monokrom saat Gala Dinner!',
+                note: 'Kenakan outfit bernuansa Black or White tones. Disarankan membawa jaket/outer senada karena udara malam Cikole cukup dingin.',
+                items: [
+                    { slot: 'OUTFIT', value: 'Black or White tones', tilt: '-1.2deg', offset: 'md:ml-2' }
+                ]
+            },
+            {
+                id: 'trekking',
+                label: 'TREKKING',
+                subtitle: 'Fun Tracking Pagi Hutan Pinus',
+                prompt: 'Siapkan gear olahraga & sepatu trekking terbaikmu!',
+                note: 'Gunakan Baju Olahraga yang menyerap keringat dan wajib memakai Trekking Shoes / sepatu olahraga anti-slip untuk jalur hutan pinus.',
+                items: [
+                    { slot: 'OUTFIT', value: 'Baju Olahraga', tilt: '-1.6deg', offset: 'md:ml-0' },
+                    { slot: 'SEPATU', value: 'Trekking Shoes', tilt: '1.3deg', offset: 'md:ml-5' }
+                ]
+            },
+            {
+                id: 'day2',
+                label: 'DAY 2',
+                subtitle: 'Checkout, Bandung & PVJ',
+                prompt: 'Outfit santai & rapi untuk rangkaian Day 2!',
+                note: 'Gunakan pakaian Bebas Sopan yang rapi dan nyaman untuk sesi kuliner Bandung, Paris Van Java (PVJ), hingga perjalanan kembali ke Jakarta.',
+                items: [
+                    { slot: 'OUTFIT', value: 'Bebas Sopan', tilt: '-1.2deg', offset: 'md:ml-2' }
+                ]
+            }
+        ];
+
+        let activeDressCodeIndex = 0;
+
+        function selectDressCodeSession(index, skipSfx = false) {
+            if (!skipSfx) playSFX('confirm');
+            activeDressCodeIndex = index;
+            renderDressCodeMenu();
+        }
+
+        function stepDressCodeSession(delta) {
+            const next = (activeDressCodeIndex + delta + dressCodeSessions.length) % dressCodeSessions.length;
+            selectDressCodeSession(next);
+        }
+
+        function renderDressCodeMenu() {
+            const listEl = document.getElementById('dc-session-list');
+            const stackEl = document.getElementById('dc-equipment-stack');
+            const badgeEl = document.getElementById('dc-active-session-badge');
+            const noteEl = document.getElementById('dc-session-note');
+            const promptEl = document.getElementById('dc-command-prompt');
+
+            if (!listEl || !stackEl) return;
+
+            const current = dressCodeSessions[activeDressCodeIndex];
+
+            // Render left/center black wedge session buttons (Persona 5 character list style)
+            listEl.innerHTML = dressCodeSessions.map((sess, idx) => {
+                const isActive = idx === activeDressCodeIndex;
+                if (isActive) {
+                    return `
+                        <button type="button" onclick="selectDressCodeSession(${idx})" class="p5-session-item relative py-2.5 px-4 text-center cursor-pointer group">
+                            <span class="absolute inset-0 bg-[#E60012] p5-shard-red transform translate-y-1 translate-x-1"></span>
+                            <span class="absolute inset-0 bg-[#00F0FF] p5-shard-cyan"></span>
+                            <span class="relative z-10 font-anton text-xl sm:text-2xl tracking-wider text-[#0D0D0D] uppercase block">
+                                ${sess.label}
+                            </span>
+                        </button>
+                    `;
+                } else {
+                    return `
+                        <button type="button" onclick="selectDressCodeSession(${idx})" onmouseenter="playSFX('hover')" class="p5-session-item relative py-2 px-4 text-center cursor-pointer text-white hover:text-[#00F0FF]">
+                            <span class="font-anton text-lg sm:text-2xl tracking-wider uppercase block">
+                                ${sess.label}
+                            </span>
+                        </button>
+                    `;
+                }
+            }).join('');
+
+            // Update header badge, command prompt, and note
+            if (badgeEl) badgeEl.textContent = `SESSION // ${current.label} (${current.subtitle})`;
+            if (promptEl) promptEl.textContent = current.prompt;
+            if (noteEl) noteEl.textContent = current.note;
+
+            // Render stacked Persona 5 white-top / black-bottom equipment boxes
+            stackEl.innerHTML = current.items.map(item => `
+                <div class="p5-equip-slot ${item.offset} bg-[#0D0D0D] animate-slam" style="transform: rotate(${item.tilt});">
+                    <!-- Top White Header Bar (like MELEE ★ WEAPON / OUTFIT in Image 2) -->
+                    <div class="bg-white text-[#0D0D0D] px-4 py-1.5 border-b-3 border-[#0D0D0D] flex items-center justify-center gap-2">
+                        <span class="font-anton text-xl sm:text-2xl tracking-wider uppercase leading-none">${item.slot}</span>
+                        <span class="text-[#E60012] text-sm sm:text-base leading-none">★</span>
+                    </div>
+                    <!-- Bottom Black Value Bar (like Punish Dagger / Phantom Suit in Image 2) -->
+                    <div class="bg-[#0D0D0D] text-white px-4 py-3 text-center">
+                        <span class="font-plus font-extrabold text-base sm:text-xl tracking-wide text-white block">
+                            ${item.value}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -----------------------------------------------------------------
+        // 6C. DOORPRIZE MENU (PERSONA 5 CONFIDANT STYLE)
+        // -----------------------------------------------------------------
+        const doorprizePrizes = [
+            {
+                no: 1,
+                name: 'Samsung Galaxy Tab A11 4/64 G',
+                qty: 1,
+                isGrandprize: true,
+                arcana: '★ GRANDPRIZE ★',
+                category: 'UTAMA • TABLET GALAXY',
+                note: 'Hadiah utama #1 paling bergengsi! Tablet Samsung Galaxy Tab A11 4/64 GB untuk 1 peserta paling beruntung di malam Gala Dinner.'
+            },
+            {
+                no: 2,
+                name: 'Samsung Galaxy A07 4/64 G',
+                qty: 1,
+                isGrandprize: true,
+                arcana: '★ GRANDPRIZE ★',
+                category: 'UTAMA • SMARTPHONE GALAXY',
+                note: 'Hadiah utama #2! Smartphone Samsung Galaxy A07 4/64 GB spesial bagi 1 pemenang Grandprize Employee Gathering RAH 2.'
+            },
+            {
+                no: 3,
+                name: 'Philip Airfryer Compacy Size 3.2 L',
+                qty: 1,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #03',
+                category: 'HOME APPLIANCE',
+                note: 'Airfryer praktis berkapasitas 3.2 Liter untuk memasak sehat dan cepat di rumah (1 Unit).'
+            },
+            {
+                no: 4,
+                name: 'Helm KYT',
+                qty: 2,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #04',
+                category: 'RIDING GEAR',
+                note: 'Helm KYT original yang sporty dan aman untuk mobilitas harian (tersedia 2 Unit).'
+            },
+            {
+                no: 5,
+                name: 'Thumbler Stanley Flip Straw 16oz',
+                qty: 5,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #05',
+                category: 'LIFESTYLE TUMBLER',
+                note: 'Tumbler ikonik Stanley Flip Straw 16oz tahan dingin/panas untuk menemani aktivitas kerja & perjalanan (5 Unit).'
+            },
+            {
+                no: 6,
+                name: 'Robot Powerbank RT15',
+                qty: 2,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #06',
+                category: 'GADGET ACCESSORY',
+                note: 'Powerbank ringkas Robot RT15 agar baterai smartphone selalu penuh saat bertugas di lapangan (2 Unit).'
+            },
+            {
+                no: 7,
+                name: 'Anker Soundcore TWS Earphone R50i',
+                qty: 5,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #07',
+                category: 'AUDIO WIRELESS',
+                note: 'True Wireless Earphone Anker Soundcore R50i dengan bass bertenaga untuk musik maupun meeting online (5 Unit).'
+            },
+            {
+                no: 8,
+                name: 'AOKI Neck Fan',
+                qty: 5,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #08',
+                category: 'PORTABLE COOLER',
+                note: 'Kipas leher portabel AOKI Neck Fan yang praktis dan sejuk dipakai kapan saja (5 Unit).'
+            },
+            {
+                no: 9,
+                name: 'HOLO Payung Lipat anti UV',
+                qty: 10,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #09',
+                category: 'DAILY ESSENTIAL',
+                note: 'Payung lipat HOLO dengan lapisan anti-UV untuk perlindungan maksimal dari terik matahari maupun hujan (10 Unit).'
+            },
+            {
+                no: 10,
+                name: 'Voucher Indomaret',
+                qty: 30,
+                isGrandprize: false,
+                arcana: 'DOORPRIZE #10',
+                category: 'SHOPPING VOUCHER',
+                note: 'Voucher belanja Indomaret untuk 30 pemenang beruntung dari keluarga besar Area Jakarta Timur 1 (30 Unit).'
+            }
+        ];
+
+        let activeDoorprizeNo = 1;
+        let activeDoorprizeFilter = 'ALL';
+
+        function selectDoorprizeItem(no, skipSfx = false) {
+            if (!skipSfx) playSFX('confirm');
+            activeDoorprizeNo = no;
+            renderDoorprizeMenu();
+        }
+
+        function stepDoorprizeItem(delta) {
+            const visibleList = getFilteredDoorprizes();
+            if (visibleList.length === 0) return;
+            const currentIdx = visibleList.findIndex(item => item.no === activeDoorprizeNo);
+            const nextIdx = currentIdx === -1
+                ? 0
+                : (currentIdx + delta + visibleList.length) % visibleList.length;
+            selectDoorprizeItem(visibleList[nextIdx].no);
+        }
+
+        function setDoorprizeFilter(filterMode) {
+            playSFX('slash');
+            activeDoorprizeFilter = filterMode;
+
+            const btnAll = document.getElementById('dp-filter-ALL');
+            const btnGp = document.getElementById('dp-filter-GRANDPRIZE');
+            if (btnAll && btnGp) {
+                if (filterMode === 'ALL') {
+                    btnAll.className = 'px-2.5 py-1 bg-[#FFD100] text-[#0D0D0D] font-extrabold border border-white cursor-pointer';
+                    btnGp.className = 'px-2.5 py-1 bg-[#1A1A1A] text-[#FFD100] font-bold border border-[#FFD100]/50 hover:border-[#FFD100] cursor-pointer';
+                } else {
+                    btnAll.className = 'px-2.5 py-1 bg-[#1A1A1A] text-white font-bold border border-white/30 hover:border-white cursor-pointer';
+                    btnGp.className = 'px-2.5 py-1 bg-[#FFD100] text-[#0D0D0D] font-extrabold border border-white cursor-pointer';
+                }
+            }
+
+            const visibleList = getFilteredDoorprizes();
+            if (visibleList.length > 0 && !visibleList.some(i => i.no === activeDoorprizeNo)) {
+                activeDoorprizeNo = visibleList[0].no;
+            }
+            renderDoorprizeMenu();
+        }
+
+        function getFilteredDoorprizes() {
+            if (activeDoorprizeFilter === 'GRANDPRIZE') {
+                return doorprizePrizes.filter(p => p.isGrandprize);
+            }
+            return doorprizePrizes;
+        }
+
+        function renderDoorprizeMenu() {
+            const listEl = document.getElementById('dp-confidant-list');
+            const detailEl = document.getElementById('dp-detail-card');
+            if (!listEl || !detailEl) return;
+
+            const visibleList = getFilteredDoorprizes();
+
+            // Render stacked Persona 5 Confidant rows (like Image 1)
+            listEl.innerHTML = visibleList.map((item, idx) => {
+                const isActive = item.no === activeDoorprizeNo;
+                const indentClass = idx % 2 === 1 ? 'ml-2 sm:ml-4' : 'mr-1 sm:mr-2';
+
+                if (isActive) {
+                    return `
+                        <button type="button" onclick="selectDoorprizeItem(${item.no})" class="p5-confidant-row w-full text-left cursor-pointer block py-1 ${indentClass}">
+                            <!-- Cyan jagged burst behind selected item (matching Image 1) -->
+                            <span class="absolute -inset-x-2 inset-y-0 bg-[#00F0FF] p5-confidant-cyan-burst"></span>
+
+                            <div class="relative z-10">
+                                <!-- Top Red Bar with ARCANA / GRANDPRIZE & Big RANK / QTY Number -->
+                                <div class="bg-[#E60012] text-white px-3 py-1 flex items-center justify-between gap-2 border-t-2 border-x-2 border-[#0D0D0D]">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="font-hud font-extrabold text-[10px] tracking-wider uppercase ${item.isGrandprize ? 'bg-[#FFD100] text-[#0D0D0D] px-1.5 py-0.2' : 'text-white/90'}">
+                                            ${item.isGrandprize ? '★ GRANDPRIZE' : `NO. ${String(item.no).padStart(2, '0')}`}
+                                        </span>
+                                        <span class="font-anton text-base sm:text-lg tracking-wide uppercase truncate">
+                                            ${item.isGrandprize ? `HADIAH UTAMA #0${item.no}` : 'DOORPRIZE REWARD'}
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-baseline gap-1 shrink-0 transform -rotate-3">
+                                        <span class="font-anton text-[11px] tracking-wider text-[#FFD100]">QTY</span>
+                                        <span class="font-anton text-2xl sm:text-3xl leading-none text-white p5-rank-stroke">${item.qty}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom White/Mint Strip with Prize Name -->
+                                <div class="bg-[#ECFDF5] text-[#0D0D0D] px-3.5 py-1.5 border-2 border-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] flex items-center justify-between gap-2">
+                                    <span class="font-plus font-extrabold text-xs sm:text-sm tracking-tight text-[#0D0D0D] truncate">
+                                        ${item.name}
+                                    </span>
+                                    <span class="font-hud font-extrabold text-[10px] text-[#E60012] shrink-0">
+                                        ${item.qty} UNIT
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                } else {
+                    return `
+                        <button type="button" onclick="selectDoorprizeItem(${item.no})" onmouseenter="playSFX('hover')" class="p5-confidant-row w-full text-left cursor-pointer block py-0.5 ${indentClass}">
+                            <div class="relative z-10">
+                                <!-- Top Row: Arcana / Grandprize Label + Slanted QTY Badge -->
+                                <div class="px-2.5 flex items-end justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        ${item.isGrandprize
+                                            ? `<span class="bg-[#FFD100] text-[#0D0D0D] font-anton text-xs sm:text-sm px-2 py-0.2 tracking-wider uppercase transform -rotate-1">★ GRANDPRIZE #0${item.no}</span>`
+                                            : `<span class="font-anton text-sm sm:text-base text-white tracking-wide uppercase">#${String(item.no).padStart(2, '0')} // DOORPRIZE</span>`
+                                        }
+                                    </div>
+
+                                    <div class="flex items-baseline gap-1 shrink-0 transform -rotate-6 -mb-1">
+                                        <span class="font-anton text-[10px] text-gray-300 tracking-wider">UNIT</span>
+                                        <span class="font-anton text-lg sm:text-xl leading-none ${item.isGrandprize ? 'text-[#FFD100]' : 'text-white'} p5-rank-stroke">${item.qty}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Crisp White Bar (matching Image 1's white Confidant name strip) -->
+                                <div class="bg-white hover:bg-[#FFD100] text-[#0D0D0D] px-3 py-1.5 border-2 border-[#0D0D0D] transition-colors flex items-center justify-between gap-2">
+                                    <span class="font-plus font-extrabold text-xs sm:text-sm text-[#0D0D0D] truncate">
+                                        ${item.name}
+                                    </span>
+                                    ${item.isGrandprize ? '<span class="bg-[#E60012] text-white font-hud font-extrabold text-[9px] px-1.5 py-0.5 shrink-0">GRANDPRIZE</span>' : ''}
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                }
+            }).join('');
+
+            // Render Right-Side Selected Prize Spotlight Card
+            const selected = doorprizePrizes.find(p => p.no === activeDoorprizeNo) || doorprizePrizes[0];
+            const tierBadge = selected.isGrandprize
+                ? `<span class="bg-[#FFD100] text-[#0D0D0D] border-2 border-[#0D0D0D] font-anton text-xs sm:text-sm px-3 py-0.5 uppercase tracking-wider shadow-[3px_3px_0px_#E60012]">★ GRANDPRIZE UTAMA ★</span>`
+                : `<span class="bg-[#E60012] text-white border-2 border-white font-hud font-extrabold text-[10px] px-2.5 py-0.5 uppercase tracking-wider">DOORPRIZE #${String(selected.no).padStart(2, '0')}</span>`;
+
+            detailEl.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#E60012] pb-2.5 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 bg-[#E60012] text-white border-2 border-[#FFD100] font-anton text-lg flex items-center justify-center transform -rotate-3">
+                            #${selected.no}
+                        </span>
+                        ${tierBadge}
+                    </div>
+                    <span class="font-hud text-[10px] text-[#00F0FF] font-bold uppercase">
+                        ${selected.category}
+                    </span>
+                </div>
+
+                <h3 class="font-anton text-2xl sm:text-3xl tracking-wide text-white leading-tight">
+                    ${selected.name}
+                </h3>
+
+                <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                    <div class="bg-[#FFD100] text-[#0D0D0D] px-3 py-1 border-2 border-[#0D0D0D] font-anton text-base sm:text-lg tracking-wide">
+                        JUMLAH: ${selected.qty} UNIT
+                    </div>
+                    <div class="bg-[#1A1A1A] text-gray-200 px-3 py-1 border border-white/25 font-hud text-xs font-bold">
+                        STATUS: <span class="${selected.isGrandprize ? 'text-[#FFD100]' : 'text-[#00FF66]'}">${selected.isGrandprize ? 'GRANDPRIZE' : 'DOORPRIZE REGULER'}</span>
+                    </div>
+                </div>
+
+                <p class="mt-3 font-hud text-xs text-gray-300 leading-relaxed">
+                    ${selected.note}
+                </p>
+            `;
         }
 
         // -----------------------------------------------------------------
@@ -2816,7 +3754,11 @@
             renderAllMapPins();
             selectResortPoint('west', 16, true);
             loadSavedCustomMaps();
+            updateRoomScheduleUI();
+            setInterval(updateRoomScheduleUI, 1000);
             updateCardPreview();
+            renderDressCodeMenu();
+            renderDoorprizeMenu();
             fetchParticipantsFromAppsScript(false);
         });
     </script>
